@@ -1,0 +1,876 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Weebsaayitii Aanaa Gurawaa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap">
+<style>
+/* Layout: sticky dark-teal header with gold rule; centered page titles; photo-slot cards; hero slider on Home. One committed dark look matching the supplied Gurawaa page. */
+:root{
+  --bg:#05392d; --bg2:#0a6b52; --card:#0b5242; --card2:#094536; --line:#1e7b64;
+  --fg:#f1f7f4; --muted:#a8cfc2; --gold:#f2b822; --gold-ink:#1a1405; --cyan:#27d3ee; --red:#d9402b;
+  --c1:#7ba4e0; --c2:#86bd74; --c3:#e0b24a; --c4:#ad94e6;
+  --font:'Inter','Noto Sans Ethiopic',system-ui,sans-serif; color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#05392d}
+body{background:linear-gradient(180deg,#0a6b52 0,#05392d 620px) no-repeat,#05392d;color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(5,57,45,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#05392d}
+.bar{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.seal{width:48px;height:48px;flex:none;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 35%,#2a62a8,#13386a);display:grid;place-items:center;color:#f7e7a8}
+.brand b{display:block;font-size:1.35rem;line-height:1.1;color:var(--gold);font-weight:800}
+.brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--fg);font-weight:600;text-transform:uppercase}
+nav.menu{display:flex;gap:2px;flex-wrap:wrap;order:3;flex:1 0 100%;margin:-4px 0 4px}
+nav.menu a{padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--fg);font-weight:600;font-size:14px}
+nav.menu a:hover{background:rgba(255,255,255,.1)}
+nav.menu a[aria-current="page"]{background:var(--gold);color:var(--gold-ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:auto;order:2}
+.langs button{font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--fg);color:#05392d}
+/* slider */
+.slider{position:relative;display:grid;border-bottom:1px solid var(--gold);overflow:hidden}
+.slide{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:460px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.slide.on{opacity:1;visibility:visible}
+.slide .slot{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;border:0;background:linear-gradient(120deg,#0b6a53,#094536)}
+.slide .slot.has img{border-radius:0}
+.slide .slot span,.slide .slot svg{display:none}
+.slide .slot small{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:99px}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,41,31,.93) 0,rgba(3,41,31,.65) 55%,rgba(3,41,31,.15))}
+.slide .wrap{position:relative;width:100%;padding-block:56px 70px}
+.stext{max-width:620px;display:grid;gap:16px}
+.stext h1{margin:0;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;text-wrap:balance;font-weight:800}
+.stext p{margin:0;font-size:1.08rem;color:#dcece6;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(5,57,45,.7);color:var(--gold);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.slider .prev{left:max(10px,env(safe-area-inset-left,0px))}.slider .next{right:max(10px,env(safe-area-inset-right,0px))}
+.dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:2}
+.dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--gold)}
+/* buttons */
+.btn{display:inline-block;font:inherit;font-weight:700;padding:11px 20px;border-radius:8px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.pri,.btn.fill{background:var(--gold);color:var(--gold-ink)}
+.btn.sec{border-color:var(--fg);color:var(--fg);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+/* sections */
+section.band{padding-block:40px}
+section.band.alt{background:rgba(0,0,0,.18)}
+h2{font-size:1.6rem;line-height:1.2;margin:0 0 16px;text-wrap:balance}
+h3{font-size:1.08rem;margin:0 0 6px;color:var(--gold)}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head-row h2{margin:0}
+.page-title{padding-block:40px 14px;text-align:center}
+.page-title h1{margin:6px 0 0;font-size:clamp(1.8rem,4.4vw,2.6rem);line-height:1.15;text-wrap:balance}
+.page-title p{color:var(--muted);margin:10px auto 0;max-width:62ch}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.eyebrow.gold{color:var(--gold)}
+.big{font-size:1.5rem}
+.lead{color:var(--muted);margin:-6px 0 18px;max-width:64ch}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:22px;min-width:0}
+.card p{margin:0}
+.grid2>.card:nth-child(even) h3,.grid3>.card:nth-child(3n+2) h3{color:var(--cyan)}
+.grid2>.card:nth-child(even),.grid3>.card:nth-child(3n+2){border-top-color:var(--cyan)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.glance div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px 18px;min-width:0}
+.glance b{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums;color:var(--gold)}
+.glance span{color:var(--muted);font-size:14px}
+.stat b{display:block;font-size:1.7rem;line-height:1.2;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14px}
+.quote{border-left:4px solid var(--gold);padding:4px 0 4px 20px;font-size:1.08rem;max-width:70ch}
+.quote cite{display:block;margin-top:10px;font-size:14px;color:var(--muted);font-style:normal}
+.values{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.values li{background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.values.big li{font-size:15px;padding:8px 16px}
+ul.plain{margin:0;padding-left:20px}ul.plain li{padding-block:3px}
+.duties{margin:0;padding-left:24px;display:grid;gap:10px;max-width:80ch}
+.duties li::marker{color:var(--gold);font-weight:700}
+.objs{max-width:80ch;display:grid;gap:6px}
+.crumbs{background:#f4f8f6;border-bottom:1px solid #d5e3dd;font-size:14px}
+.crumbs .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:9px}
+.crumbs a{color:#0a6b52;font-weight:600}.crumbs i{font-style:normal;color:#4b6359}.crumbs span{color:#12261f}
+.highlight{background:var(--gold);color:var(--gold-ink)}
+.highlight .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}
+.highlight b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.highlight p{margin:4px 0 0;max-width:70ch;font-weight:600}
+.highlight .btn{background:#05392d;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.feed{display:grid;gap:14px;margin-bottom:26px}
+a.post{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:18px 20px}
+a.post:hover{border-color:var(--cyan)}
+a.post h3{margin:8px 0 4px}
+a.post p{margin:0;color:var(--muted);font-size:15px}
+a.post .more{display:inline-block;margin-top:8px;color:var(--cyan);font-weight:700;font-size:14px}
+.empty{border:2px dashed #b7cdc4;border-radius:10px;padding:16px 18px;color:#4b6359;margin-bottom:26px}
+.side{display:grid;gap:16px;position:sticky;top:150px}
+.side .card{padding:18px}
+.side h3{margin-bottom:10px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.side a{color:var(--cyan)}
+.socs{display:flex;gap:10px;flex-wrap:wrap}
+.soc{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:13px;font-weight:600}
+.soc svg{width:18px;height:18px}
+a.soc:hover{border-color:var(--gold);color:var(--gold)}
+.soc.off{opacity:.55;cursor:default}
+.cta{background:var(--card);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);color:var(--fg)}
+.cta .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:30px}
+.cta h2{margin:0 0 6px;color:var(--gold)}
+.cta p{margin:0;color:var(--muted);max-width:56ch}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:28px;padding-block:34px 18px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.fgrid h4{margin:0 0 10px;color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fgrid a{color:var(--fg);text-decoration:none}.fgrid a:hover{color:var(--gold)}
+.fgrid .brandline{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.fcopy{border-top:1px solid rgba(255,255,255,.12);padding-block:14px 22px;font-size:13px}
+.seal img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);border-top:3px solid var(--cyan)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+.num{font-weight:800;color:var(--gold-ink);width:3em}
+.num span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--gold);font-size:12px}
+.yr{border-bottom:1px dashed var(--cyan);font-variant-numeric:tabular-nums}
+.now{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;letter-spacing:.04em;vertical-align:middle;margin-left:6px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(39,211,238,.15);color:var(--cyan)}
+.pill.st-plan{background:rgba(242,184,34,.18);color:var(--gold)}
+.pill.st-wip{background:rgba(134,189,116,.22);color:#a6dd93}
+/* forms */
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:5px}
+label em{font-weight:400;color:var(--muted);font-style:normal}
+input,textarea,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25);color:var(--fg);width:100%}
+textarea{min-height:110px;resize:vertical}
+.notice{background:rgba(242,184,34,.12);border-left:4px solid var(--gold);padding:12px 16px;border-radius:6px;font-size:14px;margin-bottom:18px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:15px 0}
+.faq details p{margin:0 0 16px;color:var(--muted)}
+.doclist{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.doclist li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.contact dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;margin:0}
+.contact dt{font-weight:700;color:var(--gold)}
+.contact dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.ph{color:var(--muted);font-style:italic}
+.teaser{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.feature{border-left:5px solid var(--gold)}
+a.newsitem{display:block;color:inherit;text-decoration:none;margin-bottom:22px}
+a.newsitem:hover{border-color:var(--cyan)}
+/* photo slots */
+.slot{position:relative;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;aspect-ratio:16/10;min-height:110px;border:2px dashed rgba(242,184,34,.55);border-radius:10px;color:var(--muted);font-size:13px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,rgba(255,255,255,.07) 12px 24px);overflow:hidden}
+.slot small{opacity:.7;font-size:11px;letter-spacing:.05em}
+.slot.has{border:0;background:none}
+.slot.has img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}
+.slot.portrait{aspect-ratio:4/5;max-width:200px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pcard .slot{border-radius:0;border-width:0 0 2px 0;aspect-ratio:16/9}
+.pcard .slot.has img{border-radius:0}
+.pbody{padding:16px 18px 18px;display:grid;gap:8px;align-content:start;flex:1}
+.ptags{display:flex;gap:6px;flex-wrap:wrap}
+.pbody h3{margin:0}
+.pbody p{color:var(--muted);font-size:14.5px}
+.pnum{font-size:1.5rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.chips button{font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+/* results flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.fcol{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 16px 14px;position:relative;min-width:0}
+.fcol h3{color:var(--c);font-size:.95rem;line-height:1.3;margin-bottom:10px}
+.fcol ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:6px}
+.fcol:not(:last-child)::after{content:"\2192";position:absolute;right:-27px;top:14px;font-size:22px;font-weight:700;color:var(--c)}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.fcol:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-31px}}
+footer{background:#032a20;border-top:1px solid var(--gold);margin-top:40px}
+footer .wrap{padding-block:30px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+footer b{font-size:16px;color:var(--gold)}
+@media(max-width:620px){.contact dl{grid-template-columns:1fr}.contact dt{margin-top:6px}.slide{min-height:520px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+.dd{position:relative}
+.dd>button{font:inherit;font-size:14px;font-weight:600;padding:7px 10px;border-radius:6px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.dd>button::after{content:" \25BE";font-size:11px}
+.dd>button:hover{background:rgba(255,255,255,.1)}
+.dd.cur>button{background:var(--gold);color:var(--gold-ink)}
+.ddm{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#06402f;border:1px solid var(--gold);border-radius:10px;padding:6px;z-index:25;flex-direction:column;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.dd.open .ddm{display:flex}
+.ddm a{white-space:nowrap}
+@media(max-width:620px){.ddm{position:static;margin-top:4px;box-shadow:none}.dd{flex:1 0 100%}}
+.timeline{list-style:none;margin:0 0 0 8px;padding:0;display:grid;gap:16px;border-left:3px solid var(--gold)}
+.timeline li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-left:18px;position:relative;align-items:start}
+.timeline li::before{content:"";position:absolute;left:-10px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #eef4f1}
+.when{font-weight:800;color:#8a6400;padding-top:2px}
+@media(max-width:620px){.timeline li{grid-template-columns:1fr;gap:6px}}
+.lbar{display:grid;grid-template-columns:minmax(110px,1.1fr) 2fr 54px;gap:10px;align-items:center;font-size:13.5px;margin-top:8px}
+.lbar .track{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.lbar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.lbar b{text-align:right;font-variant-numeric:tabular-nums}
+.stat .eyebrow{margin-bottom:4px}
+tfoot td{border-top:2px solid var(--gold);border-bottom:0}
+
+/* pure white page body; header, slider, cards and footer stay dark green */
+:root{--ink:#12261f;--ink-muted:#4b6359;color-scheme:light}
+html{background:#fff}
+body{background:#fff;color:var(--ink)}
+section.band.alt{background:#eef4f1}
+a{color:#0a6b52}
+.card a:not(.btn),.tablewrap a{color:var(--cyan)}
+header.top,.slider{color:var(--fg)}
+.card,.tablewrap,.faq details,.doclist li,.glance div,.fcol,.values li,a.newsitem{color:var(--fg)}
+.eyebrow{color:var(--ink-muted)}
+.page-title .eyebrow.gold{color:#8a6400}
+.slider .eyebrow.gold{color:var(--gold)}
+.card .eyebrow{color:var(--muted)}
+.lead,.ph,.page-title p,.quote cite{color:var(--ink-muted)}
+.card .lead,.card .ph,.card .quote cite{color:var(--muted)}
+.btn.sec{border-color:currentColor;color:var(--ink)}
+.slider .btn.sec{color:var(--fg)}
+.chips button{color:var(--ink);border-color:#b7cdc4}
+.chips button[aria-pressed="true"]{color:var(--gold-ink);border-color:var(--gold)}
+.slot{background:repeating-linear-gradient(135deg,#e8f0ec 0 12px,#dce9e3 12px 24px);color:var(--ink-muted);border-color:#c79c1d}
+.slider .slot{background:linear-gradient(120deg,#0b6a53,#094536)}
+.slot.has,.slider .slot.has{background:none}
+</style>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#home"><span class="seal" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 8v2h18V8zM5 11v7H3v2h18v-2h-2v-7h-2v7h-2v-7h-2v7h-2v-7H9v7H7v-7z"/></svg></span><span><b>Gurawaa</b><small data-t="brand_sub"></small></span></a>
+  <nav class="menu" id="menu" aria-label="Menu"></nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="om">Oromoo</button><button data-lang="am">አማርኛ</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<main id="app"></main>
+
+<footer id="footer"></footer>
+
+<script>
+const LANGS=['om','am','en'];
+let L='om';
+try{const s=localStorage.getItem('gur-lang');if(LANGS.includes(s))L=s}catch(e){}
+const ROUTES=['home','about','history','profile','work','dev','projects','services','visit','news','documents','contact'];
+const MENU=[['home'],['g_woreda',['about','history','profile']],['g_work',['work','dev','projects']],['services'],['visit'],['news'],['documents'],['contact']];
+let CUR='home';
+const IMG={}; // photo slot id -> image URL or data URI, e.g. IMG['hero-1']='...'
+const slot=(id,cls='')=>IMG[id]?`<div class="slot has ${cls}"><img src="${IMG[id]}" alt=""></div>`:`<div class="slot ${cls}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>${esc(t('photo'))}</span><small>${id}</small></div>`;
+
+/* every string as [Oromoo, Amharic, English] */
+const S={
+brand_sub:['Aanaa Gurawaa','ጉራዋ ወረዳ','Gurawa Woreda'],
+photo:['Suura as kaa\'i','ፎቶ እዚህ ይቀመጣል','Photo goes here'],
+org:['Waajjira Bulchiinsa Aanaa Gurawaa','የጉራዋ ወረዳ አስተዳደር ጽሕፈት ቤት','Gurawa Woreda Administration Office'],
+loc:['Godina Harargee Bahaa, Oromiyaa','ምሥራቅ ሐረርጌ ዞን፣ ኦሮሚያ','East Hararghe Zone, Oromia'],
+copy:['© 2026 Waajjira Bulchiinsa Aanaa Gurawaa. Mirgi hundi seeraan kan eegamedha.','© 2026 የጉራዋ ወረዳ አስተዳደር ጽሕፈት ቤት። መብቱ በሕግ የተጠበቀ ነው።','© 2026 Gurawa Woreda Administration Office. All rights reserved.'],
+m_home:['Fuula Jalqabaa','ቤት','Home'],
+m_about:['Waa\'ee Keenya','ስለ እኛ','About Us'],
+m_visit:['Daawwannaa','ጉብኝት','Visit'],
+m_projects:['Projectoota','ፕሮጀክቶች','Projects'],
+m_work:['Aangoo fi Karoora','ሥልጣንና ዕቅድ','Mandate and plan'],
+m_dev:['Hojiiwwan Misoomaa','የልማት ሥራዎች','Development works'],
+m_services:['Tajaajiloota','አገልግሎቶች','Services'],
+m_news:['Oduu fi Beeksisoota','ዜና እና ማስታወቂያ','News'],
+m_documents:['Galmeewwan','ሰነዶች','Documents'],
+m_contact:['Quunnamtii','ያግኙን','Contact'],
+h_title:['Baga Gara Weebsaayitii Waajjira Bulchiinsa Aanaa Gurawaa Nagaan Dhuftan!','ወደ ጉራዋ ወረዳ አስተዳደር ጽሕፈት ቤት ድረ ገጽ እንኳን በደህና መጡ!','Welcome to the Gurawa Woreda Administration Office website'],
+h_body:['Bulchiinsa gaarii mirkaneessuu, nagaa fi misooma ariifachiisuuf tajaajila si\'ataa fi iftoomina qabu hawaasa keenyaaf ni kennina.','ለማኅበረሰባችን ቀልጣፋና ግልጽ አገልግሎት በመስጠት መልካም አስተዳደርን፣ ሰላምንና ፈጣን ልማትን እናረጋግጣለን።','We provide efficient and transparent public services to ensure good governance, peace and rapid development for the community of Gurawa Woreda.'],
+h_cta1:['Tajaajiloota Ilaali','አገልግሎቶችን ይመልከቱ','View services'],
+h_cta2:['Komii Dhiyeessi','ቅሬታ ያቅርቡ','Submit a complaint'],
+g_title:['Lakkoofsaan Aanaa Keenya','ወረዳችን በቁጥር','Our woreda at a glance'],
+g1:['Uummata (tilmaama 2019)','ሕዝብ (የ2019 ግምት)','Population (2019 estimate)'],
+g2:['Gandoota Baadiyyaa','የገጠር ቀበሌዎች','Rural kebeles'],
+g3:['Gandoota Magaalaa','የከተማ ቀበሌዎች','Urban kebeles'],
+g4:['Seektaroota Aanaa','የወረዳ ሴክተሮች','Woreda sectors'],
+g_note:['Odeeffannoo dabalataa fuula "Odeeffannoo Aanaa" irratti argama.','ተጨማሪ መረጃ በ"የወረዳ መረጃ" ገጽ ላይ ይገኛል።','More facts are on the Woreda profile page.'],
+quick:['Tajaajila Ariifachiisaa','ፈጣን አገልግሎት','Quick access'],
+q1t:['Chaartarii Tajaajilaa','የአገልግሎት ቻርተር','Service charter'],
+q1:['Tajaajila tokkoof maal akka barbaachisu fi yeroo fudhatu ilaali.','ለእያንዳንዱ አገልግሎት ምን እንደሚያስፈልግና ምን ያህል ጊዜ እንደሚወስድ ይመልከቱ።','See what each service requires and how long it takes.'],
+q2t:['Komii fi Iyyannoo','ቅሬታ እና አቤቱታ','Complaints and petitions'],
+q2:['Komii kee onlaayiniin dhiyeessi; guyyaa hojii 1–3 keessatti deebii argatta.','ቅሬታዎን በመስመር ላይ ያቅርቡ፤ በ1–3 የሥራ ቀናት ውስጥ ምላሽ ያገኛሉ።','Send your complaint online and get a reply within 1–3 working days.'],
+q3t:['Sa\'aatii Hojii','የሥራ ሰዓት','Office hours'],
+q3:['Wiixata–Jimaata: ganama 2:30–6:30, waaree booda 7:30–11:30 (sa\'aatii Itoophiyaa).','ሰኞ–ዓርብ፡ ጠዋት 2:30–6:30፣ ከሰዓት 7:30–11:30 (በኢትዮጵያ ሰዓት)።','Monday–Friday: 2:30–6:30 morning and 7:30–11:30 afternoon (Ethiopian time).'],
+a_title:['Waa\'ee Waajjira Bulchiinsa Aanaa Gurawaa','ስለ ጉራዋ ወረዳ አስተዳደር ጽሕፈት ቤት','About Gurawa Woreda Administration Office'],
+a_body:['Waajjirri Bulchiinsa Aanaa Gurawaa Naannoo Oromiyaa, Godina Harargee Bahaa keessatti argama. Seektaroota mootummaa aanichaa qindeessuun misooma qonnaa, kunuunsa qabeenya uumamaa, eegumsa nagaa fi bulchiinsa gaarii mirkaneessuuf hojjeta.','የጉራዋ ወረዳ አስተዳደር ጽሕፈት ቤት በኦሮሚያ ክልል፣ በምሥራቅ ሐረርጌ ዞን ውስጥ ይገኛል። የወረዳውን የመንግሥት ሴክተሮች በማስተባበር የግብርና ልማትን፣ የተፈጥሮ ሀብት ጥበቃን፣ ሰላምንና መልካም አስተዳደርን ለማረጋገጥ ይሠራል።','Gurawa Woreda Administration Office is located in East Hararghe Zone, Oromia Region. It coordinates woreda government sectors to ensure agricultural development, natural resource conservation, peace and good governance.'],
+vis_t:['Mul\'ata','ራዕይ','Vision'],
+vis:['Bara 2022tti Aanaan Gurawaa Akka Godinnii Harargee Bahaatti Fakkii Badhaadhinaa Taate Arguu.','በ2022 ዓ.ም ጉራዋ ወረዳ በምሥራቅ ሐረርጌ ዞን የብልጽግና ምሳሌ ሆና ማየት።','By 2022, to see Gurawa Woreda become a model of prosperity in East Hararghe Zone.'],
+mis_t:['Ergama','ተልእኮ','Mission'],
+mis:['Hojiirra oolmaa imaammattootaa fi tarsiimoowwan misoomaa fi bulchiinsa gaarii gahumsaan hordofuu, deeggaruu fi raawwachiisuun uummata Aanichaa fayyadamaa taasisuu.','የልማትና መልካም አስተዳደር ፖሊሲዎችንና ስትራቴጂዎችን አፈጻጸም በብቃት በመከታተል፣ በመደገፍና በማስፈጸም የወረዳውን ሕዝብ ተጠቃሚ ማድረግ።','To follow up, support and enforce, with competence, the implementation of development and good-governance policies and strategies so that the people of the woreda benefit.'],
+val_t:['Duudhaalee','እሴቶች','Values'],
+val:[[
+['Mul\'ata Walinii','Hojjetaan hundi sadarkaa kamiyyuu irraa ergama fi mul\'ata mana hojichaaf hojjeta.'],
+['Hawwii Jijjiramaa','Jijjirama addunyaa faana tarkaanfachuun tajaajila gahumsaa fi qulqullina qabu kennuu fi guddina ariifachiisuu.'],
+['Hirmaachisummaa','Ummatni odeeffannoo argachuu, dhaggeeffatamuu fi murtee irratti hirmaachuu qaba.'],
+['Aantummaa fi Kabaja Ummataa','Faayidaa ummataa dursuun tajaajila barbaaduuf dhufu hunda kabajaan simachuu.'],
+['Iftoomina','Karoorsuu irraa hanga murtee kennuutti hirmaachisuun iftoomina mirkaneessuu.'],
+['Miira Tajaajiltummaa','Hojjetaan maaliif fi eenyuuf akka hojjetu beekee tajaajila saffisaa fi qulqullina qabu kennuu.'],
+['Itti Gaafatamummaa','Namni hundi gahee fi dirqama isaa beekee, hojii gaarii fi badii raawwatameef itti gaafatamuu.'],
+['Gahumsa','Hoggansaa fi ogeessi beekumsaa fi dandeettii karoorsuu, hordofuu, deeggaruu fi sirreessuu qabaachuu.'],
+['Gareen Hojjechuu','Afuura garee (team spirit) cimsuun karoora qulqullinaa fi gahumsaan raawwachuu.']],
+[
+['የጋራ ራዕይ','ማንኛውም ሠራተኛ በየትኛውም እርከን ለጽሕፈት ቤቱ ተልእኮና ራዕይ ይሠራል።'],
+['ተስፋ ሰጪ ለውጥ','ከዓለም ለውጥ ጋር እየተራመዱ ብቁና ጥራት ያለው አገልግሎት መስጠትና ፈጣን ዕድገት ማምጣት።'],
+['አሳታፊነት','ሕዝብ መረጃ የማግኘት፣ የመደመጥና በውሳኔዎች የመሳተፍ መብት አለው።'],
+['ሕዝብን ማክበር','የሕዝብን ጥቅም በማስቀደም አገልግሎት ፈላጊን ሁሉ በአክብሮት መቀበል።'],
+['ግልጽነት','ከዕቅድ እስከ ውሳኔ ድረስ በማሳተፍ ግልጽነትን ማረጋገጥ።'],
+['የአገልጋይነት ስሜት','ሠራተኛ ለምን እና ለማን እንደሚሠራ አውቆ ፈጣንና ጥራት ያለው አገልግሎት መስጠት።'],
+['ተጠያቂነት','ሁሉም ሰው ድርሻውንና ኃላፊነቱን አውቆ ለመልካም ሥራም ለጥፋትም ተጠያቂ መሆን።'],
+['ብቃት','መሪዎችና ባለሙያዎች ለማቀድ፣ ለመከታተል፣ ለመደገፍና ለማረም የሚያስችል ዕውቀትና ክህሎት መያዝ።'],
+['የቡድን ሥራ','የቡድን መንፈስን በማጠናከር ዕቅድን በጥራትና በብቃት ማስፈጸም።']],
+[
+['Shared vision','Every employee, at every level, works toward the office\'s mission and vision.'],
+['Optimism','Keeping pace with a changing world to give competent, quality service and speed up growth.'],
+['Participation','Residents have the right to information, to be heard and to take part in decisions.'],
+['Putting people first','Public interest comes before private gain, and everyone seeking a service is received with respect.'],
+['Transparency','Openness from planning through to decision-making, with stakeholders involved.'],
+['Service spirit','Staff know why and for whom they work, and give fast, quality service.'],
+['Accountability','Everyone owns their role, answering for good work and for failures alike.'],
+['Competence','Leaders and experts have the knowledge and skills to plan, follow up, support and correct.'],
+['Teamwork','Team spirit helps deliver plans with quality and competence.']]],
+bnd_t:['Daangaawwan Aanaa','የወረዳው ወሰኖች','Woreda boundaries'],
+bnd:['Kaabaan Kurfaa Callee, Kibbaan Gola Odaa fi Mayyuu Mulluqee, Lixaan Baddannoo, Bahaan Fadis waliin daangeffamti.','በሰሜን ኩርፋ ጨለሌ፣ በደቡብ ጎላ ኦዳና መዩ ሙሉቄ፣ በምዕራብ በደኖ፣ በምሥራቅ ፈዲስ ያዋስኑታል።','Bordered by Kurfa Chele to the north, Gola Oda and Meyu Muluke to the south, Bedeno to the west and Fedis to the east.'],
+msg_t:['Ergaa Bulchaa Aanaa','የወረዳ አስተዳዳሪ መልእክት','Message from the Woreda Administrator'],
+msg:['Kabajamoo jiraattota Aanaa Gurawaa, weebsaayitiin kun odeeffannoo waqtaawaa fi dhugaa ta\'e isiniin gahuuf kan banamedha. Tajaajila waajjirri keenya kennu salphaatti beekuu fi yaada misoomaa qabdan nuuf qooduuf itti fayyadamaa.','ክቡራን የጉራዋ ወረዳ ነዋሪዎች፣ ይህ ድረ ገጽ ወቅታዊና ትክክለኛ መረጃ ለእናንተ ለማድረስ የተከፈተ ነው። ጽሕፈት ቤታችን የሚሰጠውን አገልግሎት በቀላሉ ለማወቅና የልማት ሐሳባችሁን ለእኛ ለማካፈል ተጠቀሙበት።','Dear residents of Gurawa Woreda, this website is open to bring you timely and accurate information. Use it to learn about the services our office provides and to share your ideas for development.'],
+msg_by:['Obbo Jafar Abdiishaa, Bulchaa Aanaa Gurawaa','አቶ ጃፋር አብዲሻ፣ የጉራዋ ወረዳ አስተዳዳሪ','Mr. Jafar Abdisha, Gurawa Woreda Administrator'],
+str_t:['Caasaa Bulchiinsaa','የአስተዳደር መዋቅር','Organizational structure'],
+str:[['Waajjira Bulchaa Aanaa','Itti Aanaa Bulchaa Aanaa','Koree Mana Maree Bulchiinsa Aanaa','Kutaa Keessummeessa Komii fi Iyyannoo','Kutaa Bulchiinsaa fi Nageenyaa','Kutaa Quunnamtii Uummataa'],['የወረዳ አስተዳዳሪ ጽሕፈት ቤት','ምክትል አስተዳዳሪ','የወረዳ አስተዳደር ምክር ቤት','ቅሬታና አቤቱታ መቀበያ ክፍል','የአስተዳደርና ጸጥታ ክፍል','የሕዝብ ግንኙነት ክፍል'],['Office of the Woreda Administrator','Deputy Administrator','Woreda Administration Council','Complaints and Petitions Reception','Administration and Security','Public Relations']],
+w_title:['Hojiiwwan Keenya','ስራዎቻችን','Our work'],
+w_sub:['Aangoo fi gahee hojii, kaayyoo ijoo, xiyyeeffannoo fi karoora hojii bara 2019 Waajjira Bulchiinsa Aanaa Gurawaa.','የጉራዋ ወረዳ አስተዳደር ጽሕፈት ቤት ሥልጣንና ተግባር፣ ዋና ዓላማዎች፣ የትኩረት መስኮች እና የ2019 የሥራ ዕቅድ።','The powers and duties, main objectives, priorities and 2019 work plan of the Gurawa Woreda Administration Office.'],
+val_sub:['Duudhaalee gurguddoo sagal hojii waajjirichaa ittiin gaggeeffamu.','የጽሕፈት ቤቱን ሥራ የሚመሩ ዘጠኝ ዋና እሴቶች።','The nine core values that guide the office\'s work.'],
+du_t:['Aangoo fi Gahee Hojii','ሥልጣንና ተግባር','Powers and duties'],
+du_law:['Labsii Lak. 213/2011 keewwata 17 fi Dambii Lak. 198/2010 irratti hundaa\'uun.','በአዋጅ ቁጥር 213/2011 አንቀጽ 17 እና በደንብ ቁጥር 198/2010 መሠረት።','Under Proclamation No. 213/2011 Article 17 and Regulation No. 198/2010.'],
+du:[[
+'Bulchaa fi Manni Maree Bulchiinsa Aanichaa aangoo fi hojii isaanii raawwachuu akka danda\'an haala ni mijeessa.',
+'Karooraa fi gabaasa raawwii, wixinee seeraa fi yaada murtee xiinxaluun Bulchaa fi Mana Mareetiif ni dhiyeessa.',
+'Murtii Bulchaa fi Mana Maree ol\'aantummaan ni raawwata, ni raawwachiisa, raawwii isaa ni hordofa, deeggarsa ni kenna.',
+'Tajaajila pirotokoolii fi dokumentiishinii Bulchaa fi Mana Mareetiif ni kenna.',
+'Iyyannoo fi gaaffii ummataa aangoo fi hojii isaa ta\'an irratti murtii ni kenna; kan ol ta\'e dhiyeessuun murtii akka argatan ni taasisa.',
+'Hojiirra oolmaa imaammata, tarsiimoo, sagantaalee fi karoora hojii ni hordofa, ni deeggara.',
+'Kutaaleen hawaasaa sochii diinagdee keessatti akka hirmaatanii fayyadaman hubannoo ni uuma, ni dadamaqsa.',
+'Qorannoo fi qo\'annoo hojii ni gaggeessa; ragaa fi istaatistiksii ni walitti qaba, ni qindeessa, ni tamsaasa; hojii biroo kennamuuf ni raawwata.'],[
+'ለወረዳ አስተዳዳሪና ለወረዳ አስተዳደር ምክር ቤት ሥልጣናቸውንና ተግባራቸውን ለመወጣት የሚያስችል ሁኔታ ያመቻቻል።',
+'ዕቅዶችን፣ የአፈጻጸም ሪፖርቶችን፣ ረቂቅ ሕጎችንና የውሳኔ ሐሳቦችን በመተንተን ለአስተዳዳሪውና ለምክር ቤቱ ያቀርባል።',
+'የአስተዳዳሪውንና የምክር ቤቱን ውሳኔዎች በቀዳሚነት ያስፈጽማል፣ አፈጻጸሙን ይከታተላል፣ አስፈላጊውን ድጋፍ ይሰጣል።',
+'ለአስተዳዳሪውና ለምክር ቤቱ የፕሮቶኮልና የሰነድ አገልግሎት ይሰጣል።',
+'ከሕዝብና ከሌሎች አካላት በሚቀርቡ ሥልጣኑ ውስጥ በሚወድቁ አቤቱታዎችና ጥያቄዎች ላይ ውሳኔ ይሰጣል፤ ከሥልጣኑ በላይ የሆኑትን ወደ ላይ ያቀርባል።',
+'የፖሊሲ፣ የስትራቴጂ፣ የፕሮግራምና የሥራ ዕቅድ አፈጻጸምን ይከታተላል፣ ይደግፋል።',
+'የኅብረተሰብ ክፍሎች በኢኮኖሚ እንቅስቃሴ ተሳታፊና ተጠቃሚ እንዲሆኑ ግንዛቤ ይፈጥራል፣ ያንቀሳቅሳል።',
+'የሥራ ጥናትና ምርምር ያካሂዳል፤ መረጃና ስታቲስቲክስ ይሰበስባል፣ ያስተባብራል፣ ያሰራጫል፤ የሚሰጡትን ሌሎች ተግባራት ይፈጽማል።'],[
+'Creates the conditions for the Woreda Administrator and the Woreda Administration Council to carry out their powers and duties.',
+'Analyzes plans, performance reports, draft laws and proposed decisions and submits them to the Administrator and the Council.',
+'Gives priority to carrying out decisions of the Administrator and the Council, follows up on them and provides support.',
+'Provides protocol and documentation services to the Administrator and the Council.',
+'Decides on petitions and questions from residents and other bodies that fall within its powers, and refers the rest to higher management.',
+'Follows up and supports the implementation of policies, strategies, programs and work plans.',
+'Raises awareness and mobilizes community groups to take part in and benefit from economic activity.',
+'Carries out work studies and research; collects, coordinates and distributes data and statistics; performs other assigned tasks.']],
+ob_t:['Kaayyoo Ijoo','ዋና ዓላማዎች','Main objectives'],
+ob_main:['Kaayyoo guddaa: rakkoo bulchiinsa gaarii hiikuu fi fayyadamummaa ummataa mirkaneessuun, ummanni abbaa misoomaa fi abbaa aangoo ta\'uun misooma itti fufiinsa qabu fiduu.','ዋና ዓላማ፡ የመልካም አስተዳደር ችግሮችን በመፍታትና የሕዝብን ተጠቃሚነት በማረጋገጥ፣ ሕዝብ የልማት ባለቤትና የሥልጣን ባለቤት ሆኖ ቀጣይነት ያለው ልማት ማምጣት።','Overall aim: resolve good-governance problems and ensure the public benefits, so that the people own development and hold power, bringing sustainable growth.'],
+ob:[[
+'Waajjirri bulchiinsaa fi caasaan isaa giddugala hoggansaa ta\'uun hoggansa yeroon gaafatu kennuu.',
+'Hoggansi hojiiwwan xixiqqoo keessaa bahee hojiiwwan tarsiimaa\'aa irratti xiyyeeffachuu.',
+'Injifannoo siyaasaa injifannoo diinagdeetiin utubuu.',
+'Fedhii misoomaa fi bulchiinsa gaarii ummataa walhubannaa fi humna walii ta\'een deebisuu.',
+'Sirna itti gaafatamummaa sadarkaa hundatti mirkaneessuu.',
+'Imaammataa fi tarsiimoon akka hojiirra oolu taasisuun hawaasa fayyadamaa gochuu.',
+'Rakkoolee battalatti furuun hojii waliigalaa saffisiisuu, caasaa fi raawwattoota waltajjii idilee\'n cimsuu.'],[
+'የአስተዳደር ጽሕፈት ቤቱና መዋቅሩ የአመራር ማዕከል ሆኖ ወቅቱ የሚጠይቀውን አመራር መስጠት።',
+'አመራሩ ከጥቃቅን ሥራዎች ወጥቶ በስትራቴጂክ ሥራዎች ላይ እንዲያተኩር ማድረግ።',
+'የፖለቲካ ድልን በኢኮኖሚ ድል ማጽናት።',
+'የሕዝብን የልማትና የመልካም አስተዳደር ጥያቄዎች በጋራ ግንዛቤና ኅብረት መመለስ።',
+'በሁሉም እርከን የተጠያቂነት ሥርዓትን ማረጋገጥ።',
+'የፖሊሲዎችና ስትራቴጂዎች አፈጻጸም እንዲረጋገጥ በማድረግ ሕዝብን ተጠቃሚ ማድረግ።',
+'የሚያጋጥሙ ችግሮችን በፍጥነት በመፍታት አጠቃላይ ሥራውን ማፋጠን፤ መዋቅሩንና አስፈጻሚዎችን በመደበኛ መድረክ ማጠናከር።'],[
+'Act as the center of leadership and give the leadership the moment requires.',
+'Let leaders move beyond small tasks and focus on strategic work.',
+'Secure economic victory to cement political victory.',
+'Answer residents\' demands for development and good governance together, with shared understanding.',
+'Establish a system of accountability at every level.',
+'Make sure policies and strategies are implemented so the community benefits.',
+'Solve problems quickly to speed up overall work, and strengthen structures and implementers through regular forums.']],
+pr_t:['Xiyyeeffannaa Ijoo','ዋና የትኩረት መስኮች','Priorities'],
+pr:[[
+'Guddina diinagdee itti fufsiisuu','Qaala\'iinsa tasgabbeessuu','Hojii dhabdummaa hir\'isuu','Galii guddisuu fi itti fayyadama baajataa foyyeessuu','Dargaggootaa fi dubartoota irratti xiyyeeffachuu','Leenjii ogummaa fi amala intarpiranarummaa gabbisuu','Dhiyeessii faaynaansii dhaqqabamaa taasisuu','Seektara al-idilee fi industiriiwwan xixiqqoof xiyyeeffannaa addaa kennuu'],[
+'ቀጣይ የኢኮኖሚ ዕድገት','የዋጋ ንረትን ማረጋጋት','ሥራ አጥነትን መቀነስ','ገቢን ማሳደግና የበጀት አጠቃቀምን ማሻሻል','በወጣቶችና በሴቶች ላይ ማተኮር','የሙያ ሥልጠናንና የሥራ ፈጣሪነት መንፈስን ማጎልበት','ተደራሽ የፋይናንስ አቅርቦት','ለኢንፎርማል ዘርፍና ለአነስተኛ ኢንዱስትሪዎች ልዩ ትኩረት'],[
+'Sustaining economic growth','Stabilizing prices','Reducing unemployment','Raising revenue and improving budget use','Focusing on youth and women','Building vocational skills and an entrepreneurial mindset','Making finance accessible','Special attention to the informal sector and small industries']],
+tx_t:['Toora Xiyyeeffannoo','የትኩረት መስመሮች','Focus lines'],
+tx:[[
+['Hojiirra oolmaa imaammataa, tarsiimoowwanii fi sagantaalee mootummaa','Bu\'aa: galmoonni imaammataa itti fufiinsaan galmaa\'u.'],
+['Dhimmoota Bulchiinsa, Iyyannoo fi Komii Ummataa','Bu\'aa: rakkoon miidhaa bulchiinsaatiin dhufu xiqqaatee bulchiinsi gaariin mirkanaa\'u.']],[
+['የመንግሥት ፖሊሲዎች፣ ስትራቴጂዎችና ፕሮግራሞች አፈጻጸም','ውጤት፡ የፖሊሲ ግቦች ቀጣይነት ባለው መንገድ መሳካት።'],
+['የአስተዳደር፣ የአቤቱታና የቅሬታ ጉዳዮች','ውጤት፡ በአስተዳደር ችግር የሚመጣ ጉዳት ቀንሶ መልካም አስተዳደር መረጋገጥ።']],[
+['Implementing government policies, strategies and programs','Result: policy goals achieved on a continuing basis.'],
+['Administration, petitions and complaints','Result: harm from poor administration reduced and good governance secured.']]],
+tg_t:['Karoora Bara 2019','የ2019 ዕቅድ','2019 plan'],
+tg_sub:['Kaayyoon kunneen karoora waggaa bara 2019 irraa fudhatamani; bu\'aa raawwii miti.','እነዚህ ግቦች ከ2019 ዓመታዊ ዕቅድ የተወሰዱ ናቸው፤ የአፈጻጸም ውጤት አይደሉም።','These targets come from the 2019 annual plan. They are plans, not results.'],
+tg:[[
+['70%','Itti quufinsa ummataa (67% irraa)'],['100%','Manneen hojii istaandaardii tajaajilaa hojiirra oolchan (47% irraa)'],['10,000','Ummata komii fi iyyannoo irratti hubannoo argatu'],['50,000','Ummata sirna haqaa irratti hubannoo argatu'],['3,300','Ragaa hojjettoota mootummaa dijitaalaan kuusuu (100%)'],['400','Hojjettoota leenjii dandeettii argatan'],['39','Mana jireenyaa hoggantoota gandaa ijaaruu'],['Qr 362,250','Deeggarsa dabtaraa fi qalamaa barattoota maatii harka qalleeyyii'],['Qr 32.1M','Hojii kenna tajaajila lammummaa (tilmaama)']],[
+['70%','የሕዝብ እርካታ (ከ67%)'],['100%','የአገልግሎት ደረጃ የሚተገብሩ መሥሪያ ቤቶች (ከ47%)'],['10,000','ስለ ቅሬታና አቤቱታ ግንዛቤ የሚያገኙ ነዋሪዎች'],['50,000','ስለ ፍትሕ ሥርዓት ግንዛቤ የሚያገኙ ነዋሪዎች'],['3,300','የመንግሥት ሠራተኞች መረጃ በዲጂታል መያዝ (100%)'],['400','የክህሎት ሥልጠና የሚያገኙ ሠራተኞች'],['39','ለቀበሌ አመራሮች የሚሠሩ መኖሪያ ቤቶች'],['ብር 362,250','ለድሃ ቤተሰብ ተማሪዎች የደብተርና የጽሕፈት መሣሪያ ድጋፍ'],['ብር 32.1M','የዜግነት አገልግሎት አስተዋጽኦ (ግምት)']],[
+['70%','Public satisfaction (up from 67%)'],['100%','Offices applying service standards (up from 47%)'],['10,000','Residents reached by complaints and petitions awareness'],['50,000','Residents reached by justice-system awareness'],['3,300','Staff records digitized (100%)'],['400','Staff given skills training'],['39','Housing units for kebele leaders'],['Birr 362,250','Notebooks and pens for students from poor families'],['Birr 32.1M','Civic service contribution (estimate)']]],
+cr_t:['Galmeessa Siivilii (karoora 2019)','የሲቪል ምዝገባ (የ2019 ዕቅድ)','Civil registration (2019 plan)'],
+cr_h:[['Gosa Taatee','Karoora Waggaa'],['የዝግጅቱ ዓይነት','ዓመታዊ ዕቅድ'],['Type of event','Annual plan']],
+cr:[[['Dhaloota',22400],['Gaa\'ila',1500],['Du\'a',1500],['Hikkaa Gaa\'ilaa',688],['Guddiifachaa',6]],[['ልደት',22400],['ጋብቻ',1500],['ሞት',1500],['ፍቺ',688],['ጉዲፈቻ',6]],[['Births',22400],['Marriages',1500],['Deaths',1500],['Divorces',688],['Adoptions',6]]],
+cr_total:['Ida\'ama','ድምር','Total'],
+hist_t:['Seenaa fi Hundeeffama','ታሪክና አመሰራረት','History and founding'],
+hist_year_l:['Bara Hundeeffamaa','የተመሠረተበት ዓመት','Year founded'],
+hist_year:['1987 E.K.','1987 ዓ.ም','1987 E.C.'],
+hist_h:['Aanaan Gurawaa bara 1987tti hundeeffamte.','ጉራዋ ወረዳ በ1987 ዓ.ም ተመሠረተች።','Gurawa Woreda was founded in 1987 E.C.'],
+hist:['Aanaan Gurawaa Godina Harargee Bahaa Oromiyaa keessatti wiirtuuwwan tajaajilaa fi hojii mootummaa keessaa tokko taatee, tajaajila mootummaa, daldalaa, hawaasummaa fi misoomaa keessatti gahee olaanaa qabdi. Akkasumas magaalaa saboota fi sablammoota garaagaraa nagaa, waliigaltee fi tokkummaan waliin jiraatanitti beekamti.','ጉራዋ ወረዳ በኦሮሚያ ክልል በምሥራቅ ሐረርጌ ዞን ውስጥ ከአገልግሎትና ከመንግሥት ሥራ ማዕከላት አንዷ ስትሆን፣ በመንግሥት አገልግሎት፣ በንግድ፣ በማኅበራዊና በልማት ሥራዎች ትልቅ ድርሻ አላት። እንዲሁም የተለያዩ ብሔሮችና ብሔረሰቦች በሰላም፣ በመግባባትና በአንድነት አብረው የሚኖሩባት በመሆኗ ትታወቃለች።','Gurawa Woreda is one of the service and government centers of East Hararghe Zone in Oromia. It plays a large part in government services, trade, social and development work, and is known as a place where different nations and nationalities live together in peace, understanding and unity.'],
+adm_t:['Bulchitoota Aanaa Gurawaa Bulchaa Turan','የጉራዋ ወረዳ የቀድሞ አስተዳዳሪዎች','Past administrators of Gurawa Woreda'],
+adm_sub:['Tartiiba jalqabaa irraa eegalee.','ከመጀመሪያው ቅደም ተከተል ጀምሮ።','In order, from the first.'],
+adm_h:[['Maqaa','Bara (E.K.)'],['ስም','ዓመት (ዓ.ም)'],['Name','Year (E.C.)']],
+adm_now:['Amma','አሁን','Current'],
+adm:[['Getachoo Badhanne','2001'],['Mahammad Adam','2001'],['Abduraman Mummee','2001–2002'],['Fuad Mahammadsani','2002'],['Ahmedsadiq Umare','2002'],['Bishri Ahmed','2002'],['Ibrahim Yusuf','2002–2003'],['Wandimu Garbi','2003'],['Faraja Mahammad Sharaf','2003'],['Dachas Xaha','2003'],['Aliyyi Mahammad','2003'],['Jafar Abdisha','2003–']],
+tz_t:['Daawwadhaa: Dabbal Mootii Gaaraa','ጎብኙ፦ ዳባል ሞቲ ጋራ','Visit Dabbal Mootii Gaaraa'],
+tz_b:['Iddoo seenaa guddaa qabdu, badhaatuu fi miidhagduu. Parkii, mana hidhaa seenaa, holqa fi aadaa hawaasaa ilaali.','ታላቅ ታሪክ ያላት፣ ሀብታምና ውብ ቦታ። ፓርኩን፣ ታሪካዊ እስር ቤቱን፣ ዋሻውንና የማኅበረሰቡን ባህል ይመልከቱ።','A place of great history, rich and beautiful. See the park, the historic prison, the cave and the culture of the community.'],
+tz_go:['Fuula Daawwannaa Ilaali','የጉብኝት ገጽ ይመልከቱ','See the visit page'],
+v_title:['Baga Gara Magaalaa Guraawaa Dhuftan','ወደ ጉራዋ ከተማ እንኳን በደህና መጡ','Welcome to Gurawa Town'],
+v_sub:['Dabbal Mootii Gaaraa: iddoo seenaa guddaa qabdu, badhaatuu fi miidhagduu. Hordoftoota miidiyaa hawaasaa fi hawaasa bal\'aa biyya keessaa fi biyya alaa (Diaspora) hundaaf.','ዳባል ሞቲ ጋራ፦ ታላቅ ታሪክ ያላት፣ ሀብታምና ውብ ቦታ። ለማኅበራዊ ሚዲያ ተከታዮችና በአገር ውስጥና በውጭ (ዲያስፖራ) ለሚገኙ ሁሉ።','Dabbal Mootii Gaaraa: a place of great history, rich and beautiful. For everyone who follows us on social media, at home and abroad (the diaspora).'],
+v_new_t:['Seenaa Haaraan Jiru: Teessoo Bulchiinsa Baha Oromiyaa','አዲስ ታሪክ፦ የምሥራቅ ኦሮሚያ የአስተዳደር መቀመጫ','New chapter: a seat of East Oromia administration'],
+v_new:['Magaalaan Guraawaa seenaa ishee boonsaa irratti seenaa haaraa dabalachuudhaan Teessoo Bulchiinsa Baha Oromiyaa keessaa tokko ta\'uudhaan filatamteetti. Kun magaala keenyaaf ulfina addaa fi boqonnaa guddinaa haaraa banuudha. Seenaan ishee fi miidhagginni uumamaa ishee akka wal simu gochuuf, bulchiinsi keenya magaalaa hawwattu, qulqulluu fi sadarkaa ishee eeggatte gochuuf karoora xumuree gara hojii qabatamaatti galee jira.','የጉራዋ ከተማ ባለው ኩሩ ታሪክ ላይ አዲስ ታሪክ በመጨመር ከምሥራቅ ኦሮሚያ የአስተዳደር መቀመጫዎች አንዷ ሆና ተመርጣለች። ይህ ለከተማችን ልዩ ክብርና አዲስ የዕድገት ምዕራፍ ይከፍታል። ታሪኳና ተፈጥሯዊ ውበቷ እንዲጣጣሙ፣ አስተዳደራችን ከተማዋን ማራኪ፣ ንጹሕና የሚገባትን ደረጃ የጠበቀች ለማድረግ ዕቅዱን ጨርሶ ወደ ተግባር ገብቷል።','Gurawa Town has been chosen as one of the seats of East Oromia administration, adding a new chapter to its proud history. This brings special honor and opens a new stage of growth for our town. So that its history and natural beauty fit together, our administration has finished its plans and started work to make the town attractive, clean and worthy of its standing.'],
+v_why_t:['Maaliif Aanaa fi Magaalaa Guraawaa Daawwachuu Qabdu?','ጉራዋ ወረዳንና ከተማን ለምን መጎብኘት አለብዎት?','Why visit Gurawa Woreda and Town?'],
+v_why:['Yeroo gara Magaalaa Guraawaa dhuftan waan baay\'ee daawwattanii, seenaa gad-fagoo baratanii, gammachuun guutamtanii galtu. Iddoolee gurguddoo uumamaa fi seenaa haawwachiisoo:','ወደ ጉራዋ ከተማ ሲመጡ ብዙ ነገር ይጎበኛሉ፣ ጥልቅ ታሪክ ይማራሉ፣ በደስታም ተሞልተው ይመለሳሉ። ዋና ዋና የተፈጥሮና የታሪክ መስህቦች፦','When you come to Gurawa Town you see a lot, learn deep history and go home full of joy. The main natural and historic attractions:'],
+v_sites:[[
+['Parkii Gaara Muul\'ata (Dabbal Mootii Gaaraa)','Parkii uumamaa qilleensa qulqulluu, gaarreen gurguddoo, margaa fi mukkeen naannoo sanaa faayan. Fiixee Gaara Muul\'ata irra dhaabbatanii uumama dinqisiisaa Baha Oromiyaa ilaaluun muuxannoo hin dagatamne.'],
+['Mana Hidhaa Lijj Iyyaasuu','Seenaa Itoophiyaa fi naannichaa keessatti bakka guddaa kan qabu. Mana Hidhaa Mooticha Lijj Iyyaasuu daawwachuun seenaa darbe baay\'ee ijaan argitanii sammuutti qabattanii deebitu.'],
+['Holqa Barzaalaa','Dinqii uumamaa. Qorattootaaf, barattootaaf fi imaltootaaf bakka qorannoo fi boohartii addaa dha.'],
+['Aadaa fi Simannaa Hawaasaa','Hawaasa Aanaa Guraawaa keessummaa kabajuun beekamu waliin aadaa fi nyaata aadaa Baha Oromiyaa mi\'aawaa dhandhamuu.']],[
+['የጋራ ሙልዓታ ፓርክ (ዳባል ሞቲ ጋራ)','ንጹሕ አየር፣ ግዙፍ ተራሮች፣ ሣርና የአካባቢውን ዛፎች የያዘ የተፈጥሮ ፓርክ። በጋራ ሙልዓታ ጫፍ ላይ ቆመው የምሥራቅ ኦሮሚያን አስደናቂ ተፈጥሮ መመልከት የማይረሳ ተሞክሮ ነው።'],
+['የሊጅ ኢያሱ እስር ቤት','በኢትዮጵያና በአካባቢው ታሪክ ውስጥ ትልቅ ቦታ ያለው። የንጉሡን የሊጅ ኢያሱ እስር ቤት ጎብኝተው ያለፈውን ታሪክ በዓይንዎ አይተው በአእምሮዎ ይዘው ይመለሳሉ።'],
+['የባርዛላ ዋሻ','የተፈጥሮ ድንቅ። ለተመራማሪዎች፣ ለተማሪዎችና ለጎብኚዎች ልዩ የምርምርና የመዝናኛ ቦታ ነው።'],
+['የማኅበረሰቡ ባህልና እንግዳ ተቀባይነት','እንግዳ በማክበር የሚታወቀውን የጉራዋ ወረዳ ማኅበረሰብ ጋር የምሥራቅ ኦሮሚያን ጣፋጭ ባህልና ምግብ አብሮ መቅመስ።']],[
+['Gaara Mul\'ata Park (Dabbal Mootii Gaaraa)','A natural park of clean air, great mountains, grass and local trees. Standing on the peak of Gaara Mul\'ata and looking over the striking landscape of East Oromia is an experience you will not forget.'],
+['Lij Iyasu Prison Site','A place of great weight in the history of Ethiopia and the region. Visit the prison of Lij Iyasu and take home a view of the past that you have seen with your own eyes.'],
+['Barzala Cave','A natural wonder, and a special place of research and recreation for researchers, students and travelers.'],
+['Culture and hospitality','Share the sweet culture and food of East Oromia with a community known for honoring its guests.']]],
+v_call:['Guraawaa daawwachuun seenaa barachuudha; uumama dinqisiifachuudha!','ጉራዋን መጎብኘት ታሪክ መማር፣ ተፈጥሮን ማድነቅ ነው!','Visiting Gurawa means learning history and admiring nature!'],
+v_call_b:['Turistoota biyya keessaa fi biyya alaa, dhalattoota naannoo keenyaa, barattoota, qorattoota fi jaallattoota uumamaa hunda: koottaa, Aanaa fi Magaalaa Guraawaa badhaatuu kana waliin haa daawwannu! Baga nagaan gara Magaalaa Guraawaa dhuftan!','የአገር ውስጥና የውጭ ቱሪስቶች፣ የአካባቢያችን ተወላጆች፣ ተማሪዎች፣ ተመራማሪዎችና የተፈጥሮ ወዳጆች ሁሉ፦ ኑ፣ ይህችን ሀብታም የጉራዋ ወረዳና ከተማ አብረን እንጎብኝ! ወደ ጉራዋ ከተማ በሰላም እንኳን መጡ!','Tourists from home and abroad, people from our area, students, researchers and lovers of nature: come, let us visit rich Gurawa Woreda and Town together! Welcome to Gurawa Town!'],
+n_feat_t:['ODUU GAMMACHIISAA: Baga gara Magaalaa Guraawaa dhuftan','ደስ የሚል ዜና፦ ወደ ጉራዋ ከተማ እንኳን በደህና መጡ','Good news: welcome to Gurawa Town'],
+n_feat:['Magaalaan Guraawaa Teessoo Bulchiinsa Baha Oromiyaa keessaa tokko ta\'uudhaan filatamteetti. Seenaa fi iddoolee daawwannaa ilaali.','ጉራዋ ከተማ ከምሥራቅ ኦሮሚያ የአስተዳደር መቀመጫዎች አንዷ ሆና ተመርጣለች። ታሪኩንና የጉብኝት ቦታዎችን ይመልከቱ።','Gurawa Town has been chosen as one of the seats of East Oromia administration. See its story and places to visit.'],
+mn_t:['Kaayyoo 4: Damee Diinagdee Albuudaa dorgomaa ijaaruu','ዓላማ 4፦ ተወዳዳሪ የማዕድን የኢኮኖሚ ዘርፍ መገንባት','Objective 4: Build a competitive mining sector'],
+mn_sub:['Maatriksii Bu\'aa (Result Matrix) seektara albuudaa.','የማዕድን ዘርፍ የውጤት ማትሪክስ (Result Matrix)።','Result matrix for the mining sector.'],
+mn_cols:[['Tarkaanfiilee (Activities)','Bu\'aawwan Yeroo (Outputs)','Bu\'aawwan Yeroo Giddugaleessaa (Outcomes)','Bu\'aawwan Yeroo Dheeraa (Impact)'],['ተግባራት (Activities)','ውጤቶች (Outputs)','የመካከለኛ ጊዜ ውጤቶች (Outcomes)','የረጅም ጊዜ ተጽዕኖ (Impact)'],['Activities','Outputs','Outcomes','Impact']],
+mn:[[
+['Ragaa ji\'oolojii sassaabuu','Faan-dhawa albuudaa (mapping)','Riifoormii kenniinsa hayyamaa','Oomishtoota albuudaa aadaa al-idilee gara idileetti fiduu','Invastimantii albuudaa jajjabeessuu','Bu\'uraalee misoomaa babal\'isuu','Laaboraatoriiwwan ijaaruu','Teeknooloojiiwwan albuudaa waraabuu fi madaqsuu','Nageenyummaa fi fayyummaa naannawa uumamaa mirkaneessuu','Ogummaa humna namaa gabbisuu','Induustiriiwwan galtee albuudaa fayyadaman babal\'isuu','Calcala sona albuudaa diriirsuu'],
+['Faan-dhawwiin (mapping) qabeenya albuudaa gaggeeffame','Hayyamni oomisha albuudaa kenname','Invastaroonni dhuunfaa harkifaman','Oomishtoonni aadaa xixiqqaan idilaawan','Warshaaleen oomisha albuudaa hojitti galfame','Sirna eegumsa nageenyummaa naannawaa hojitti galfame'],
+['Oomisha albuudaa guddaate','Al-ergii albuudaa guddatte','Galiin mootummaa guddate','Oomishootni albuudaa sooni itti dabalame guddate','Sirni hoggansa fayyummaa naannawaa fooyya\'e'],
+['Albuudni humna muummee guddinaa fi ce\'umsa diinagdee ta\'e','Galiin sharafa alaa argamu guddate','Alaa galcheen xiqqaate','Induustiriiwwan albuuda bu\'ureeffatan baay\'atan']],[
+['የጂኦሎጂ መረጃ መሰብሰብ','የማዕድን ካርታ ሥራ (Mapping)','የፈቃድ አሰጣጥ ማሻሻያ','ባህላዊ ኢ-መደበኛ የማዕድን አምራቾችን ወደ መደበኛ ማምጣት','የማዕድን ኢንቨስትመንትን ማበረታታት','መሠረተ ልማትን ማስፋፋት','ላቦራቶሪዎችን መገንባት','የማዕድን ቴክኖሎጂዎችን መቅዳትና ማስፋፋት','የአካባቢ ደኅንነትና ጤናን ማረጋገጥ','የሰው ኃይል ክህሎትን ማጎልበት','ማዕድንን እንደ ግብአት የሚጠቀሙ ኢንዱስትሪዎችን ማስፋፋት','የማዕድን የሥራ ሰንሰለት መዘርጋት'],
+['የማዕድን ሀብት ካርታ ሥራ ተከናውኗል','የማዕድን ምርት ፈቃድ ተሰጥቷል','የግል ባለሀብቶች ተስበዋል','ባህላዊ አነስተኛ አምራቾች መደበኛ ሆነዋል','የማዕድን ማምረቻ ፋብሪካዎች ሥራ ጀምረዋል','የአካባቢ ደኅንነት ጥበቃ ሥርዓት ሥራ ላይ ውሏል'],
+['ከፍተኛ የማዕድን ምርት','ከፍተኛ የማዕድን የውጭ ንግድ','ከፍተኛ የመንግሥት ገቢ','እሴት የተጨመረባቸው የማዕድን ምርቶች ጨምረዋል','የአካባቢ ጤና አያያዝ ሥርዓት ተሻሽሏል'],
+['ማዕድን ለዕድገትና ለኢኮኖሚ ሽግግር ዋና ኃይል ሆኗል','ከፍተኛ የውጭ ምንዛሪ ገቢ ተገኝቷል','የውጭ ግዥ ቀንሷል','በማዕድን ላይ የተመሠረቱ ኢንዱስትሪዎች ተበራክተዋል']],[
+['Collect geological data','Map mineral resources','Reform licensing and service delivery','Bring traditional informal mineral producers into the formal sector','Encourage mining investment','Expand infrastructure','Build laboratories','Adopt and spread mining technologies','Ensure safety and environmental health','Build workforce skills','Expand industries that use minerals as inputs','Set up the mining work chain'],
+['Mineral resource mapping carried out','Mining production licenses issued','Private investors attracted','Traditional small producers formalized','Mineral processing plants in operation','Environmental safeguard system in operation'],
+['Large mining output','Large mining exports','Large government revenue','More value added to mineral products','Better environmental health management'],
+['Mining becomes a main driver of growth and economic transformation','Large foreign currency earnings','Fewer imports','More mining-based industries']]],
+mn_src:['Madda: dhiyeessii karoora tarsiimoo (Kaayyoo 4).','ምንጭ፦ የስትራቴጂክ ዕቅድ ገለጻ (ዓላማ 4)።','Source: strategic plan presentation (Objective 4).'],
+dw_title:['Hojiiwwan Misoomaa','የልማት ሥራዎች','Development works'],
+dw_sub:['Hojiiwwan misoomaa waajjirichi hawaasaaf fi hojjettootaaf raawwatu: deeggarsa, leenjii, sirna ragaa fi bulchiinsa. Suuraan hojii tokkoo tokkoo as kaa\'ama.','ጽሕፈት ቤቱ ለማኅበረሰቡና ለሠራተኞች የሚያከናውናቸው የልማት ሥራዎች፦ ድጋፍ፣ ሥልጠና፣ የመረጃ ሥርዓትና አስተዳደር። የእያንዳንዱ ሥራ ፎቶ እዚህ ይቀመጣል።','Development work the office carries out for residents and staff: support, training, records and administration. A photo for each work goes in its slot.'],
+dw_all:['Hojiiwwan misoomaa hunda ilaali','ሁሉንም የልማት ሥራዎች ይመልከቱ','See all development works'],
+dw_feat:['Hojiiwwan Misoomaa Filataman','ተመራጭ የልማት ሥራዎች','Featured development works'],
+pr_title:['Projectoota','ፕሮጀክቶች','Projects'],
+pr_sub:['Projectoota bu\'uraalee, TQO fi magaalaa irratti karoorfaman fi hojiin eegale. Suuraan projectii tokkoo tokkoo as kaa\'ama.','በመሠረተ ልማት፣ በICT እና በከተማ ላይ የታቀዱና የተጀመሩ ፕሮጀክቶች። የእያንዳንዱ ፕሮጀክት ፎቶ እዚህ ይቀመጣል።','Projects planned or started in facilities, ICT and the town. A photo for each project goes in its slot.'],
+pj_title:['Hojiiwwan Misoomaa fi Projectoota','የልማት ሥራዎችና ፕሮጀክቶች','Development works and projects'],
+pj_sub:['Projectoonni karoora bara 2019 irraa fudhataman fi hojiin eegale. Suuraan projectii tokkoo tokkoo as kaa\'ama.','ከ2019 ዕቅድ የተወሰዱና የተጀመሩ ፕሮጀክቶች። የእያንዳንዱ ፕሮጀክት ፎቶ እዚህ ይቀመጣል።','Projects taken from the 2019 plan and work already started. A photo for each project goes in its slot.'],
+pj_all:['Projectoota hunda ilaali','ሁሉንም ፕሮጀክቶች ይመልከቱ','See all projects'],
+pj_feat:['Projectoota Filataman','ተመራጭ ፕሮጀክቶች','Featured projects'],
+pj_note:['Projectoonni hedduun karoora bara 2019 dha; raawwii xumurame miti.','አብዛኞቹ ፕሮጀክቶች የ2019 ዕቅዶች ናቸው፤ የተጠናቀቁ ሥራዎች አይደሉም።','Most of these are 2019 plans, not completed works.'],
+pj_all_f:['Hunda','ሁሉም','All'],
+tag_fac:['Bu\'uraalee','መሠረተ ልማት','Facilities'],tag_ict:['TQO','ICT','ICT'],tag_soc:['Hawaasummaa','ማኅበራዊ','Social'],tag_gov:['Bulchiinsa','አስተዳደር','Governance'],
+st_plan:['Karoora 2019','የ2019 ዕቅድ','2019 plan'],st_wip:['Hojii irra jira','በሥራ ላይ','In progress'],
+gal_t:['Suuraalee','ፎቶዎች','Photo gallery'],
+m_history:["Seenaa","ታሪክ","History"],
+m_profile:["Odeeffannoo Aanaa","የወረዳ መረጃ","Woreda profile"],
+m_g_woreda:["Aanaa Keenya","ወረዳችን","Our woreda"],
+m_g_work:["Hojii fi Misooma","ሥራና ልማት","Work and development"],
+hs_title:["Seenaa Aanaa Gurawaa","የጉራዋ ወረዳ ታሪክ","History of Gurawa Woreda"],
+hs_sub:["Seenaa magaalaa fi aanaa Gurawaa, durii hanga ammaatti.","ከጥንት እስከ ዛሬ የጉራዋ ከተማና ወረዳ ታሪክ።","The story of Gurawa town and woreda, from early times to today."],
+hs_note:["Baroonni kunneen akka lakkoofsa Awurooppaatti (A.L.A.) dha, yoo biraa hin jedhamne. Madda garaa garaa keessatti bara tokko tokko garaagarummaa qaba.","ዓመታት በአውሮፓ አቆጣጠር ናቸው፤ ሌላ ካልተባለ። በምንጮች መካከል አንዳንድ ዓመታት ይለያያሉ።","Years are Gregorian unless stated. Sources differ on some dates."],
+name_t:["Maqaa Gurawaa","የጉራዋ ስም","The name Gurawa"],
+name_b:["Maqaan \"Guraawaa\" (Giraawaa) muka naannichatti bal'inaan argamu, muka Giraawaa jedhamu irraa kan moggaafame; mukti guddaan tokko handhuura magaalaa ammaa keessa ture. Bara 1994 dura aanaan kun \"Girawa Meyu Mulike\" jedhamaa ture.","\"ጉራዋ\" (ጊራዋ) የሚለው ስም በአካባቢው በብዛት ከሚገኘው ጊራዋ ከሚባል ዛፍ የተወሰደ ነው፤ አንድ ትልቅ ዛፍ በዛሬዋ ከተማ መሃል ነበር። ከ1994 በፊት ወረዳው \"ጊራዋ መዩ ሙሉቄ\" ይባል ነበር።","\"Gurawa\" (Girawa) comes from the Girawa tree, which grows widely in the area. One large tree stood in the center of today's town. Before 1994 the woreda was called Girawa Meyu Muluke."],
+pf_title:["Odeeffannoo Aanaa Gurawaa","የጉራዋ ወረዳ መረጃ","Gurawa Woreda profile"],
+pf_sub:["Teessuma, uummata, diinagdee, qabeenya uumamaa fi gandoota aanichaa.","አቀማመጥ፣ ሕዝብ፣ ኢኮኖሚ፣ የተፈጥሮ ሀብትና የወረዳው ቀበሌዎች።","Location, people, economy, natural resources and the kebeles of the woreda."],
+f_area:["Bal'ina Lafaa","የቆዳ ስፋት","Area"],f_area_n:["tilmaama","ግምት","estimate"],
+f_dist:["Harar irraa fageenya","ከሐረር ርቀት","Distance from Harar"],f_dist_n:["Magaalaa Gurawaa","ጉራዋ ከተማ","Gurawa Town"],
+f_elev:["Olka'iinsa","ከፍታ","Elevation"],f_elev_n:["Gaara Mul'ataa: 3,400–3,405 m","ጋራ ሙልዓታ፦ 3,400–3,405 ሜ","Gaara Mul'ata: 3,400–3,405 m"],
+f_clim:["Haala Qilleensaa","የአየር ንብረት","Climate zones"],f_clim_v:["Baddaa, badda-daree, gammoojjii","ደጋ፣ ወይና ደጋ፣ ቆላ","Highland, midland, lowland"],
+f_pop:["Uummata (tilmaama 2019)","ሕዝብ (የ2019 ግምት)","Population (2019 estimate)"],f_pop_n:["Maatii 66,245 · Ganda 49","66,245 አባወራ · 49 ቀበሌ","66,245 households · 49 kebeles"],
+f_keb:["Gandoota","ቀበሌዎች","Kebeles"],f_keb_n:["Gabatee gadii ilaali","ከታች ያለውን ሠንጠረዥ ይመልከቱ","See the table below"],
+pe_t:["Uummata fi Aadaa","ሕዝብና ባህል","People and culture"],
+pe_b:["Jiraattonni %97 ol Oromoo yoo ta'an Afaan Oromoo dubbatu. Baay'een isaanii gosoota Afran Qalloo (Alaa, Baabbile, Dagaa fi Oborraa) fi Anniyyaa (garee Saddachaa fi Kudheellee) keessaa dha. Sirna Gadaa, duudhaa fi aadaa Oromoo eeganii turuun beekamu. Jaarsoliin biyyaa fi Abbootiin Gadaa araara fi nagaa buusuu keessatti kabajaa guddaa qabu.","ከ97% በላይ ነዋሪዎች ኦሮሞ ሲሆኑ ኦሮምኛ ይናገራሉ። አብዛኞቹ ከአራን ቃሎ ጎሳዎች (አላ፣ ባቢሌ፣ ዳጋና ኦቦራ) እና ከአኒያ (የሳዳቻና ኩዴሌ ቡድኖች) ናቸው። የገዳ ሥርዓትን፣ ባህልና ልማድን በመጠበቅ ይታወቃሉ። የአገር ሽማግሌዎችና አባ ገዳዎች በማስታረቅና ሰላም በማውረድ ትልቅ ክብር አላቸው።","More than 97% of residents are Oromo and speak Afaan Oromoo. Most belong to the Afran Qalloo clans (Alaa, Baabbile, Dagaa and Oborra) or the Anniyya (the Saddachaa and Kudheellee groups). They are known for keeping the Gadaa system and Oromo customs, and elders and Abba Gadaas are widely respected for settling disputes and keeping peace."],
+ec_t:["Diinagdee fi Qonna","ኢኮኖሚና ግብርና","Economy and farming"],
+ec_b:["Diinagdeen aanichaa %90 ol qonna makaa (oomisha midhaanii fi horsiisa beelladaa) irratti hundaa'a.","የወረዳው ኢኮኖሚ ከ90% በላይ በተቀላቀለ ግብርና (ሰብልና እንስሳት እርባታ) ላይ የተመሠረተ ነው።","About 90% of the economy rests on mixed farming: crops and livestock."],
+lu_t:["Itti fayyadama lafaa (1996)","የመሬት አጠቃቀም (1996)","Land use (1996)"],
+lu:[["Qonnaaf mijataa","Dheedaa","Bosona","Ijaarame","Miidhame / fayyadamuuf hin danda'amne"],["ለእርሻ ተስማሚ","የግጦሽ መሬት","ደን","የተገነባ","የተጎዳ / ለመጠቀም የማይቻል"],["Arable","Grazing","Forest","Built-up","Degraded or unusable"]],
+nr_t:["Qabeenya Uumamaa","የተፈጥሮ ሀብት","Natural resources"],
+min_t:["Qabeenya Albuudaa","የማዕድን ሀብት","Mineral resources"],
+min_h:[["Albuuda","Faayidaa","Bakka Argamu"],["ማዕድን","ጥቅም","የሚገኝበት"],["Mineral","Use","Where found"]],
+wf_t:["Bishaan, Bosona fi Bineensota","ውሃ፣ ደንና የዱር እንስሳት","Water, forests and wildlife"],
+kb_t:["Gandoota 49","49 ቀበሌዎች","The 49 kebeles"],
+kb_note:["Maqaan gandootaa, lakkoofsi abbootii warraa fi maatii tilmaama Waajjira Bulchiinsaati (2019 E.K.).","የቀበሌ ስሞች፣ የአባወራና የቤተሰብ ቁጥር የወረዳ ጽሕፈት ቤት ግምት ነው (2019 ዓ.ም)።","Kebele names and household and family counts are estimates from the woreda office (2019 E.C.)."],
+kb_h:[["#","Ganda","Haala Qilleensaa","Abbaa Warraa","Maatii"],["#","ቀበሌ","የአየር ንብረት","አባወራ","ቤተሰብ"],["#","Kebele","Climate","Households","Family members"]],
+kb_search:["Ganda barbaadi","ቀበሌ ፈልግ","Search kebele"],
+v_more_t:["Iddoolee Seenaa fi Uumamaa Dabalataa","ተጨማሪ ታሪካዊና ተፈጥሯዊ ቦታዎች","More historic and natural places"],
+
+kb_urb:['Magaalaa','ከተማ','Urban'],
+cta_t:['Komii, yaada ykn gaaffii qabduu?','ቅሬታ፣ አስተያየት ወይም ጥያቄ አለዎት?','Have a complaint, comment or question?'],
+cta_b:['Waajjira keenyaaf dhiyeessaa; guyyaa hojii 1–3 keessatti deebii argattu.','ለጽሕፈት ቤታችን ያቅርቡ፤ በ1–3 የሥራ ቀናት ውስጥ ምላሽ ያገኛሉ።','Send it to our office and get a reply within 1–3 working days.'],
+cta_contact:['Nu quunnamaa','ያግኙን','Contact us'],
+ft_links:['Hariiroo Ariifachiisaa','ፈጣን አገናኞች','Quick links'],
+ft_contact:['Quunnamtii','አድራሻ','Contact'],
+ft_social:['Hordoftoota Keenya','ማኅበራዊ ሚዲያ','Follow us'],
+soc_soon:['Linkiin ni dabalama','አገናኙ ይጨመራል','Link coming soon'],
+post_news:['Oduu','ዜና','News'],post_info:['Odeeffannoo','መረጃ','Information'],
+post_more:['Dubbisi','አንብብ','Read more'],
+feed_t:['Oduu fi Odeeffannoo Dhiyoo','የቅርብ ዜናና መረጃ','Latest news and information'],
+feed_all:['Hunda ilaali','ሁሉንም ይመልከቱ','See all'],
+sb_posts:['Oduu fi Odeeffannoo','ዜናና መረጃ','Latest posts'],
+n_next:['Oduun fi beeksisni itti aanan as maxxanfama.','ቀጣይ ዜናዎችና ማስታወቂያዎች እዚህ ይለጠፋሉ።','The next news and notices will be posted here.'],
+s_title:['Tajaajiloota','አገልግሎቶች','Services'],
+s_sub:['Chaartarii Tajaajila Lammiilee, unkaalee onlaayinii fi gaaffilee yeroo baay\'ee gaafataman.','የአገልግሎት ቻርተር፣ የመስመር ላይ ቅጾች እና በተደጋጋሚ የሚጠየቁ ጥያቄዎች።','The citizen service charter, online forms and frequently asked questions.'],
+ch_t:['Chaartarii Tajaajila Lammiilee','የዜጎች አገልግሎት ቻርተር','Citizen service charter'],
+th:[['Gosa Tajaajilaa','Ulaagaalee Barbaachisan','Yeroo Fudhatu','Kaffaltii'],['የአገልግሎት ዓይነት','የሚያስፈልጉ መስፈርቶች','የሚወስደው ጊዜ','ክፍያ'],['Service','Requirements','Time','Fee']],
+ch:[
+ [['Xalayaa Deeggarsaa','Waraqaa eenyummaa gandaa kan haarome, iyyannoo barreeffamaa, fi ragaa dhimma sana ibsu.','Daqiiqaa 30 – Sa\'aatii 1','Bilisa']],
+ [['የድጋፍ ደብዳቤ','የታደሰ የቀበሌ መታወቂያ፣ የጽሑፍ ማመልከቻ እና ጉዳዩን የሚገልጽ ማስረጃ።','30 ደቂቃ – 1 ሰዓት','ነጻ']],
+ [['Support letter','Renewed kebele ID, written application and evidence describing the matter.','30 min – 1 hour','Free']]],
+fm_title:['Unkaalee Onlaayinii','የመስመር ላይ ቅጾች','Online forms'],
+fm_note:['Unkaaleen kun ammaaf agarsiisaaf qofa; erguun isaanii weebsaayitii kana waliin ammaaf hin wal qabsiifamne. Komii fi iyyannoon ammaaf Waajjira Aanaa keessatti dhiyaata.','እነዚህ ቅጾች ለአሁን ለማሳያ ብቻ ናቸው፤ መላኩ ከድረ ገጹ ጋር ገና አልተገናኘም። ለጊዜው ቅሬታና አቤቱታ በጽሕፈት ቤቱ ያቅርቡ።','These forms are a preview for now. Sending is not connected to the website yet, so please submit complaints and petitions at the office for the time being.'],
+f1_t:['Unka Komii fi Iyyannoo','የቅሬታና አቤቱታ ቅጽ','Complaint and petition form'],
+f2_t:['Unka Yaadaa fi Gaaffii','የአስተያየትና ጥያቄ ቅጽ','Feedback and question form'],
+fl_name:['Maqaa Guutuu','ሙሉ ስም','Full name'],
+fl_name_opt:['Maqaa','ስም','Name'],
+fl_kebele:['Ganda','ቀበሌ','Kebele'],
+fl_phone:['Lakkoofsa Bilbilaa','ስልክ ቁጥር','Phone number'],
+fl_against:['Qaama Komatamu (Seektera/Ganda)','ቅሬታ የቀረበበት አካል (ሴክተር/ቀበሌ)','Body complained about (sector/kebele)'],
+fl_text:['Ibsa Komichaa','የቅሬታው ዝርዝር','Details of the complaint'],
+fl_file:['Ragaa Dabalataa Ol-fe\'i','ተጨማሪ ማስረጃ ይጫኑ','Upload supporting evidence'],
+fl_contact:['Iimeelii ykn Bilbila','ኢሜይል ወይም ስልክ','Email or phone'],
+fl_msg:['Yaada ykn Gaaffii Keessan','አስተያየት ወይም ጥያቄዎ','Your comment or question'],
+opt:['Dirqama miti','አማራጭ','optional'],
+send:['Ergi','ላክ','Send'],
+sent:['Galatoomaa! Unkaan kun agarsiisaaf qofa waan ta\'eef, ammaaf hin ergamne.','እናመሰግናለን! ይህ ቅጽ ለማሳያ ብቻ ስለሆነ እስካሁን አልተላከም።','Thank you. This form is a preview only, so nothing was sent.'],
+faq_t:['Gaaffilee Yeroo Baay\'ee Gaafataman','በተደጋጋሚ የሚጠየቁ ጥያቄዎች','Frequently asked questions'],
+faq:[
+ [['Xalayaa deeggarsaa argachuuf maal qabadhee dhufuun qaba?','Waraqaa eenyummaa jiraataa gandaa kan haaromee fi xalayaa iyyannoo dhimma keessan ibsu qabattanii dhufuu qabdu.'],['Komii koo yoon dhiyeesse deebii yoom argadha?','Akkaataa ulfaatina dhimma keessaniitiin guyyaa hojii 1 hanga 3 keessatti deebii ni argattu.'],['Sa\'aatiin hojii waajjirichaa yoomi?','Wiixata hanga Jimaataa ganama sa\'aatii 2:30 hanga 6:30 fi waaree booda sa\'aatii 7:30 hanga 11:30 tti tajaajila ni kennina.']],
+ [['የድጋፍ ደብዳቤ ለማግኘት ምን ይዤ መምጣት አለብኝ?','የታደሰ የቀበሌ ነዋሪነት መታወቂያ እና ጉዳይዎን የሚገልጽ የማመልከቻ ደብዳቤ ይዘው መምጣት አለብዎት።'],['ቅሬታዬን ካቀረብኩ መቼ ምላሽ አገኛለሁ?','እንደ ጉዳዩ ክብደት በ1 እስከ 3 የሥራ ቀናት ውስጥ ምላሽ ያገኛሉ።'],['የጽሕፈት ቤቱ የሥራ ሰዓት መቼ ነው?','ከሰኞ እስከ ዓርብ ጠዋት ከ2:30 እስከ 6:30 እና ከሰዓት ከ7:30 እስከ 11:30 አገልግሎት እንሰጣለን።']],
+ [['What should I bring to get a support letter?','Bring your renewed kebele resident ID and a written application describing your matter.'],['When will I get a reply to my complaint?','You get a reply within 1 to 3 working days, depending on how complex the matter is.'],['What are the office hours?','Monday to Friday, 2:30–6:30 in the morning and 7:30–11:30 in the afternoon (Ethiopian time).']]],
+n_title:['Oduu fi Beeksisoota','ዜና እና ማስታወቂያ','News and announcements'],
+n_sub:['Oduuwwan, beeksisa caalbaasii, carraa hojii, fi suuraalee.','ዜናዎች፣ የጨረታ ማስታወቂያዎች፣ የሥራ ክፍት ቦታዎች እና ፎቶዎች።','News, tender notices, job vacancies and photos.'],
+n_items:[
+ [['Oduuwwan','Oduuwwan hojii misoomaa, marii hawaasaa, fi sagantaalee adda addaa.'],['Beeksisa Caalbaasii','Caalbaasiiwwan guyyaa banamuu fi cufamuu isaanii waliin.'],['Carraa Hojii','Beeksisoota qacarrii hojjettootaa ulaagaa fi mindaa isaanii waliin.'],['Suuraalee fi Viidiyoo','Suuraalee fi viidiyoowwan sagantaalee aanichaa.']],
+ [['ዜናዎች','የልማት ሥራዎች፣ የሕዝብ ውይይቶችና የተለያዩ ፕሮግራሞች ዜናዎች።'],['የጨረታ ማስታወቂያ','የጨረታ ማስታወቂያዎች ከመከፈቻና መዝጊያ ቀናቸው ጋር።'],['የሥራ ማስታወቂያ','የሠራተኛ ቅጥር ማስታወቂያዎች ከመስፈርታቸውና ከደመወዛቸው ጋር።'],['ፎቶና ቪዲዮ','የወረዳው ፕሮግራሞች ፎቶዎችና ቪዲዮዎች።']],
+ [['News','Reports on development work, community discussions and events.'],['Tender notices','Tenders with their opening and closing dates.'],['Job vacancies','Recruitment notices with requirements and salary.'],['Photos and video','Photos and videos from woreda events.']]],
+n_empty_t:['Oduun ammaaf hin maxxanfamne','እስካሁን ምንም ዜና አልተለጠፈም','Nothing posted yet'],
+n_empty:['Oduun fi beeksisni jalqabaa as maxxanfama.','የመጀመሪያዎቹ ዜናዎችና ማስታወቂያዎች እዚህ ይለጠፋሉ።','The first news items and notices will appear here.'],
+d_title:['Galmeewwan','ሰነዶች','Documents'],
+d_sub:['Seerotaa fi dambiiwwan, gabaasaalee, fi unkaalee buufachuu dandeessan.','ሕጎችና መመሪያዎች፣ ሪፖርቶች እና ማውረድ የሚችሉ ቅጾች።','Laws and regulations, reports and forms you can download.'],
+d_items:[['Karoora Waggaa Aanichaa','Gabaasa Raawwii Hojii','Dambiiwwan Bulchiinsaa','Seerotaa fi Dambiiwwan','Unkaalee (Forms)'],['የወረዳው ዓመታዊ ዕቅድ','የሥራ አፈጻጸም ሪፖርት','የአስተዳደር መመሪያዎች','ሕጎችና መመሪያዎች','ቅጾች'],['Woreda annual plan','Performance report','Administrative regulations','Laws and regulations','Forms']],
+d_soon:['Dhiyeenyatti','በቅርብ ጊዜ','Coming soon'],
+c_title:['Quunnamtii','ያግኙን','Contact us'],
+c_sub:['Teessoo, bilbila, iimeelii fi miidiyaa hawaasaa.','አድራሻ፣ ስልክ፣ ኢሜይል እና ማኅበራዊ ሚዲያ።','Address, phone, email and social media.'],
+c_addr:['Teessoo','አድራሻ','Address'],
+c_addr_v:['Magaalaa [Maqaa Magaalaa], Ganda [Maqaa Gandaa], Aanaa Gurawaa, Godina Harargee Bahaa, Oromiyaa','ከተማ [የከተማ ስም]፣ ቀበሌ [የቀበሌ ስም]፣ ጉራዋ ወረዳ፣ ምሥራቅ ሐረርጌ ዞን፣ ኦሮሚያ','[Town], [Kebele], Gurawa Woreda, East Hararghe Zone, Oromia'],
+c_tel:['Bilbila Biroo','የቢሮ ስልክ','Office phone'],
+c_toll:['Bilbila Bilisaa','ነጻ የስልክ መስመር','Toll-free line'],
+c_mail:['Iimeelii','ኢሜይል','Email'],
+c_soc:['Miidiyaa Hawaasaa','ማኅበራዊ ሚዲያ','Social media'],
+c_hours:['Sa\'aatii Hojii','የሥራ ሰዓት','Office hours'],
+c_hours_v:['Wiixata–Jimaata, ganama 2:30–6:30 fi waaree booda 7:30–11:30','ሰኞ–ዓርብ፣ ጠዋት 2:30–6:30 እና ከሰዓት 7:30–11:30','Monday–Friday, 2:30–6:30 and 7:30–11:30 (Ethiopian time)'],
+c_fill:['Odeeffannoo Waajjirichaan guutamu','በጽሕፈት ቤቱ የሚሞላ መረጃ','To be filled in by the office']
+};
+const li=()=>L==='om'?0:L==='am'?1:2; const t=k=>S[k][li()];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ph=(txt)=>`<span class="ph">${esc(txt)}</span>`;
+const dash=()=>ph('—');
+
+/* The charter has 4 rows; kept per language here */
+const CH={
+om:[['Xalayaa Deeggarsaa','Waraqaa eenyummaa gandaa kan haarome, iyyannoo barreeffamaa, fi ragaa dhimma sana ibsu.','Daqiiqaa 30 – Sa\'aatii 1','Bilisa'],['Keessummeessa Komii','Iyyannoo komii barreeffamaan dhiyaate, fi deebii qaama komatame irraa kenname (yoo jiraate).','Guyyaa hojii 1 – 3','Bilisa'],['Mirkaneessa Ragaa','Ragaa orijinaalaa fi kooppii isaa, akkasumas waraqaa eenyummaa.','Daqiiqaa 20','Akka seeraatti'],['Hayyama Walgahii Hawaasaa','Xalayaa gaaffii guyyaa 3 dura dhiyaate, kaayyoo walgahichaa fi teessoo qindeessitootaa.','Guyyaa hojii 1','Bilisa']],
+am:[['የድጋፍ ደብዳቤ','የታደሰ የቀበሌ መታወቂያ፣ የጽሑፍ ማመልከቻ እና ጉዳዩን የሚገልጽ ማስረጃ።','30 ደቂቃ – 1 ሰዓት','ነጻ'],['ቅሬታ መቀበል','በጽሑፍ የቀረበ የቅሬታ ማመልከቻ እና ከሚመለከተው አካል የተሰጠ ምላሽ (ካለ)።','1 – 3 የሥራ ቀናት','ነጻ'],['ማስረጃ ማረጋገጥ','ኦሪጅናል ሰነድ፣ ቅጂው እና መታወቂያ።','20 ደቂቃ','በሕግ መሠረት'],['የሕዝብ ስብሰባ ፈቃድ','ከ3 ቀን በፊት የቀረበ የጥያቄ ደብዳቤ፣ የስብሰባው ዓላማ እና የአዘጋጆች አድራሻ።','1 የሥራ ቀን','ነጻ']],
+en:[['Support letter','Renewed kebele ID, written application and evidence describing the matter.','30 min – 1 hour','Free'],['Complaint handling','Written complaint petition and the reply from the body complained about, if any.','1 – 3 working days','Free'],['Document authentication','Original document, a copy and an ID card.','20 minutes','As per law'],['Public meeting permit','Request letter submitted 3 days ahead, the purpose of the meeting and the organizers\' address.','1 working day','Free']]};
+
+const PJ=[
+{tag:'fac',st:'wip',n:'',t:['Magaalaa Guraawaa hawwattu fi qulqulluu gochuu','የጉራዋ ከተማን ማራኪና ንጹሕ ማድረግ','Making Gurawa Town attractive and clean'],d:['Magaalaa Guraawaa Teessoo Bulchiinsa Baha Oromiyaa ta\'uuf mijeessuuf karoorri xumurame; hojiin qabatamaa eegalee jira.','ጉራዋ ከተማን የምሥራቅ ኦሮሚያ የአስተዳደር መቀመጫ ለመሆን ለማዘጋጀት ዕቅዱ ተጠናቅቆ ተግባራዊ ሥራ ተጀምሯል።','Plans are complete and practical work has begun to ready Gurawa Town as a seat of East Oromia administration.']},
+{tag:'fac',st:'plan',n:'39',t:['Mana jireenyaa hoggantoota gandaa','ለቀበሌ አመራሮች መኖሪያ ቤቶች','Housing for kebele leaders'],d:['Hoggantoota gandaatiif mana jireenyaa (bilookii kutaa 14 qabu) ijaaruu.','ለቀበሌ አመራሮች መኖሪያ ቤቶችን (14 ክፍል ያለው ብሎክ) መገንባት።','Building housing for kebele leaders (blocks of 14 rooms).']},
+{tag:'ict',st:'plan',n:'15',t:['Kompitaaraa fi printara gandootaaf','ለቀበሌዎች ኮምፒውተርና ፕሪንተር','Computers and printers for kebeles'],d:['Gandoota 15f kompitaaraa fi printara bituu.','ለ15 ቀበሌዎች ኮምፒውተርና ፕሪንተር መግዛት።','Buying computers and printers for 15 kebeles.']},
+{tag:'fac',st:'plan',n:'2',t:['Waajjira gandaa haaromsuu','የቀበሌ ጽሕፈት ቤቶችን ማደስ','Renovating kebele offices'],d:['Waajjira gandaa 2 haaromsuu.','2 የቀበሌ ጽሕፈት ቤቶችን ማደስ።','Renovating 2 kebele offices.']},
+{tag:'fac',st:'plan',n:'9',t:['Iddoo boqonnaa abbaa dhimmaa','የተገልጋይ ማረፊያ ቦታዎች','Rest areas for service seekers'],d:['Sadarkaa gandaatti iddoo boqonnaa abbaa dhimmaa 9 qopheessuu.','በቀበሌ ደረጃ 9 የተገልጋይ ማረፊያ ቦታዎችን ማዘጋጀት።','Preparing 9 rest areas for service seekers at kebele level.']},
+{tag:'fac',st:'plan',n:'49',t:['Mooraa waajjiraa hawwataa gochuu','የቢሮ ግቢዎችን ማራኪ ማድረግ','Making office compounds attractive'],d:['Mooraa waajjira Aanaa hanga gandaa 49 hawwataa gochuu; duubee waajjiraa 50 keessatti kuduraalee misoomsuu.','ከወረዳ እስከ 49 ቀበሌ ያሉ የጽሕፈት ቤት ግቢዎችን ማራኪ ማድረግና በ50 ጽሕፈት ቤቶች የጓሮ አትክልት ማልማት።','Making office compounds attractive from woreda down to 49 kebeles and growing vegetables behind 50 offices.']},
+{tag:'soc',st:'plan',n:'Qr 362,250',t:['Deeggarsa barattoota maatii harka qalleeyyii','ለድሃ ቤተሰብ ተማሪዎች ድጋፍ','Support for students from poor families'],d:['Dabtaraa fi qalama barattoota maatii harka qalleeyyiif kennuu.','ለድሃ ቤተሰብ ተማሪዎች ደብተርና ጽሕፈት መሣሪያ መስጠት።','Giving notebooks and pens to students from poor families.']},
+{tag:'ict',st:'plan',n:'3,300',t:['Ragaa hojjettootaa dijitaalaan kuusuu','የሠራተኞች መረጃ በዲጂታል መያዝ','Digitizing staff records'],d:['Ragaa hojjettoota mootummaa 3,300 iskaan gochuun sirna qabiinsa ragaatti olkaa\'uu.','የ3,300 የመንግሥት ሠራተኞችን መረጃ ስካን አድርጎ ወደ መረጃ አያያዝ ሥርዓት መጫን።','Scanning 3,300 government staff records and uploading them to the records system.']},
+{tag:'gov',st:'plan',n:'61',t:['Sirna komii fi iyyannoo ammayyaa\'aa','ዘመናዊ የቅሬታና አቤቱታ ሥርዓት','Modern complaints and petitions system'],d:['Hello Government fayyadamuun komii hawaasaa Aanaa irraa hanga Gandaatti hordofuu; bakka bu\'oota (focal persons) seektara 12, ganda baadiyyaa 47 fi magaalaa 2 keessatti hundeessuu.','የሕዝብ ቅሬታ ከወረዳ እስከ ቀበሌ በ Hello Government መከታተል፤ በ12 ሴክተሮች፣ 47 የገጠርና 2 የከተማ ቀበሌዎች የትኩረት ሰዎችን (focal persons) መሰየም።','Tracking public complaints from woreda to kebele with Hello Government, with focal persons in 12 sectors, 47 rural and 2 urban kebeles (61 in all).']},
+{tag:'ict',st:'plan',n:'23',t:['Minii miidiyaa fi gabatee odeeffannoo','ሚኒ ሚዲያና የመረጃ ማሳያ ሰሌዳዎች','Mini media and information boards'],d:['Minii miidiyaa 23 fi gabatee odeeffannoo ammayyaa\'aa 23 hundeessuu; giddugala ragaa (data center) 1 diriirsuu.','23 ሚኒ ሚዲያዎችንና 23 ዘመናዊ የመረጃ ሰሌዳዎችን ማቋቋም፤ 1 የመረጃ ማዕከል (data center) ማቋቋም።','Setting up 23 mini media units and 23 modern information boards, and 1 data center.']},
+{tag:'ict',st:'plan',n:'600',t:['Leenjii bu\'uura kompitaraa','የኮምፒውተር መሠረታዊ ሥልጠና','Basic computer training'],d:['Hojjettoota mootummaa 600f leenjii bu\'uura kompitaraa kennuu.','ለ600 የመንግሥት ሠራተኞች መሠረታዊ የኮምፒውተር ሥልጠና መስጠት።','Giving basic computer training to 600 government staff.']}
+];
+const KIND=['p','p','p','p','p','w','w','w','w','p','w'];
+{const c={p:0,w:0};PJ.forEach((x,i)=>{x.kind=KIND[i];c[x.kind]++;x.sid=(x.kind==='p'?'project-':'work-')+c[x.kind]})}
+let PF='all',LAST='';
+function listView(kind,tk,sk){
+  const all=PJ.filter(x=>x.kind===kind);
+  const tags=['all',...new Set(all.map(x=>x.tag))];
+  if(!tags.includes(PF))PF='all';
+  const list=all.filter(x=>PF==='all'||x.tag===PF);
+  return `${pageTitle(tk,sk)}
+<section class="band"><div class="wrap">
+  <div class="chips" role="group">${tags.map(k=>`<button data-pf="${k}" aria-pressed="${PF===k}">${esc(k==='all'?t('pj_all_f'):t('tag_'+k))}</button>`).join('')}</div>
+  <div class="grid3">${list.map(pcard).join('')}</div>
+  <p class="ph" style="margin-top:16px;font-size:14px">${esc(t('pj_note'))}</p>
+</div></section>`}
+function pcard(p){return `<article class="card pcard">${slot(p.sid)}<div class="pbody"><div class="ptags"><span class="pill">${esc(t('tag_'+p.tag))}</span><span class="pill st-${p.st}">${esc(t('st_'+p.st))}</span></div><h3>${esc(p.t[li()])}</h3><p>${esc(p.d[li()])}</p>${p.n?`<div class="pnum">${esc(p.n)}</div>`:''}</div></article>`}
+let sl={i:0,t:null};
+function initSlider(){
+  clearInterval(sl.t);
+  const root=document.querySelector('.slider'); if(!root)return;
+  const slides=[...root.querySelectorAll('.slide')],dots=[...root.querySelectorAll('.dot')];
+  const go=n=>{sl.i=(n+slides.length)%slides.length;slides.forEach((x,i)=>x.classList.toggle('on',i===sl.i));dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===sl.i)))};
+  root.querySelector('.prev').onclick=()=>go(sl.i-1);root.querySelector('.next').onclick=()=>go(sl.i+1);
+  dots.forEach((d,i)=>d.onclick=()=>go(i));
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){sl.t=setInterval(()=>go(sl.i+1),6500)}
+  go(0);
+}
+const HS=[[["Jaarraa 16ffaa", "Gosoonni Oromoo Harargeetti qubatan", "Gosoonni Oromoo (Baarentuu) gara Harargeetti godaananii naannoo kanatti qubatan. Naannoo Gurawaa fi Gaara Mul'ataa keessatti Afran Qalloo fi Anniyyaan bal'inaan qubatan."], ["Bara 1886 dura", "Of-bulchiinsa sirna Gadaa", "Abbootiin Gadaa fi jaarsoliin biyyaa seera Odaa Bultum irratti tumame jalatti of bulchaa turan; Afran Qalloo, Anniyyaa fi Ittuun waggaa saddeet saddeetiin achitti walga'an."], ["1886", "Magaalaan Gurawaa hundeeffamte", "Magaalaan buufata waraanaa fi bulchiinsaatti hundeeffamte. Raas Makonnin Gaara Mul'ataa irratti dahannoo ijaare; Gurawaan teessoo bulchiinsa \"Awuraajjaa Gaara Mul'ataa\" taatee waggoota dheeraaf tajaajilte."], ["Bara 1930moota", "Lij Iyyaasuun Gurawaatti hidhaman", "Lij Iyyaasuun bara 1916 aangoo irraa buufamanii booda, ajaja Mootii Hayilasillaaseetiin mana hidhaa Gurawaatti ijaarame keessa waggoota dheeraaf turan."], ["1936–1941", "Weerara Xaaliyaanii", "Gaara Mul'ataa iddoo qabsaa'onni (arbenyoonni) itti tarsiimaa'an ta'e; magaalattiin babal'achaa gaarte."], ["1974–1991", "Bara Dargii", "Sirni abbaa lafaa (gabbarii) diigamee lafti qotee bulaaf kenname. Waldaan Qotee Bulaa fi aanaan caasaa duraanii bakka bu'e."], ["1975 fi 1978", "Humna elektirikii fi bishaan ujummoo", "Magaalaan Gurawaa bara 1975 humna elektirikii, bara 1978 bishaan dhugaatii ujummoo argatte."], ["1991 booda", "Bara federaalizimii", "Gurawaan Godina Harargee Bahaa Naannoo Oromiyaa jalatti aanaa of-danda'aa taate. Gola Odaa fi Mayyuu Mulluqqee aanaalee haaraatti addaan bahan. Maastar pilaanii magaalaa, manneen barnootaa fi buufataaleen fayyaa babal'atan."], ["1994 (1987 E.K.)", "Aanaan maqaa Gurawaatiin gurmaa'e", "Bara 1994 dura aanaan kun \"Girawa Meyu Mulike\" jedhamaa ture."], ["2023–2026", "Misooma sululaa fi eegumsa naannoo", "Hojiin misooma sululaa fi eegumsa naannoo bal'aan hojjetameera; Hospitaalli Waliigalaa Gaara Mul'ataa uummata tajaajilaa jira."], ["2025–2026", "Misooma yeroo dhihoo", "Lafa heektaara 35,000 ol irratti misooma qonnaa, hojjettootaaf lafa mana jireenyaa kennuu, misooma sululaa (Mayraa Guddinaa, Laaftoo Harawaa, Leencaa) fi marii gabaa."]], [["16ኛው ክፍለ ዘመን", "የኦሮሞ ጎሳዎች ወደ ሐረርጌ ሰፈሩ", "የባሬንቱ ኦሮሞ ጎሳዎች ወደ ሐረርጌ ተዛውረው በአካባቢው ሰፈሩ። በጉራዋና በጋራ ሙልዓታ ዙሪያ አራን ቃሎ እና አኒያ ዋና ዋና ጎሳዎች ናቸው።"], ["ከ1886 በፊት", "በገዳ ሥርዓት ራስን ማስተዳደር", "አባ ገዳዎችና የአገር ሽማግሌዎች አራን ቃሎ፣ አኒያና ኢቱ በየስምንት ዓመቱ በሚሰበሰቡበት የኦዳ ቡልቱም ጉባኤ በወጣ ሕግ ይተዳደሩ ነበር።"], ["1886", "የጉራዋ ከተማ ተመሠረተች", "ከተማዋ እንደ ጦር ሰፈርና የአስተዳደር ማዕከል ተመሠረተች። ራስ መኮንን በጋራ ሙልዓታ ላይ ምሽግ ሠሩ፤ ጉራዋም ለብዙ ዓመታት የ\"አውራጃ ጋራ ሙልዓታ\" የአስተዳደር መቀመጫ ሆነች።"], ["1930ዎቹ", "ልጅ ኢያሱ በጉራዋ ታሰሩ", "ልጅ ኢያሱ በ1916 ከሥልጣን ከተወገዱ በኋላ በንጉሠ ነገሥት ኃይለ ሥላሴ ትእዛዝ በጉራዋ በተሠራው እስር ቤት ለዓመታት ታስረው ቆዩ።"], ["1936–1941", "የጣሊያን ወረራ", "ጋራ ሙልዓታ የአርበኞች መሠረት ሆነ፤ ከተማዋም እያደገች ሄደች።"], ["1974–1991", "የደርግ ዘመን", "የባላባት የመሬት ባለቤትነት ተወግዶ መሬት ለአራሹ ተሰጠ። የገበሬ ማኅበራትና ወረዳዎች የቀድሞውን መዋቅር ተኩ።"], ["1975 እና 1978", "መብራትና የቧንቧ ውሃ", "ጉራዋ በ1975 የኤሌክትሪክ፣ በ1978 የቧንቧ የመጠጥ ውሃ አገኘች።"], ["ከ1991 ወዲህ", "የፌዴራል ዘመን", "ጉራዋ በኦሮሚያ ክልል በምሥራቅ ሐረርጌ ዞን ራሱን የሚያስተዳድር ወረዳ ሆነች። ጎላ ኦዳና መዩ ሙሉቄ አዳዲስ ወረዳዎች ሆነው ተለዩ። የከተማ ማስተር ፕላን፣ ት/ቤቶችና የጤና ጣቢያዎች ተስፋፉ።"], ["1994 (1987 ዓ.ም)", "ወረዳው በጉራዋ ስም ተደራጀ", "ከ1994 በፊት ወረዳው \"ጊራዋ መዩ ሙሉቄ\" ይባል ነበር።"], ["2023–2026", "የተፋሰስና የአካባቢ ጥበቃ ሥራ", "ሰፊ የተፋሰስ ልማትና የአካባቢ ጥበቃ ሥራዎች ተከናውነዋል፤ የጋራ ሙልዓታ አጠቃላይ ሆስፒታል ሕዝቡን እያገለገለ ነው።"], ["2025–2026", "የቅርብ ጊዜ ልማት", "ከ35,000 ሄክታር በላይ የግብርና ልማት፣ ለሠራተኞች የመኖሪያ ቤት መሬት፣ የተፋሰስ ሥራ (ማይራ ጉዲና፣ ላፍቶ ሀራዋ፣ ሌንካ) እና የገበያ ውይይቶች።"]], [["16th century", "Oromo clans settle in Harargee", "Clans of the Barentu Oromo moved into Harargee and settled across the area. Around Gurawa and Gaara Mul'ata the Afran Qalloo and Anniyya are the main peoples."], ["Before 1886", "Self-rule under the Gadaa system", "Abba Gadaas and elders governed under laws made at the Odaa Bultum assembly, where the Afran Qalloo, Anniyya and Ittu met every eight years."], ["1886", "Gurawa Town founded", "The town was founded as a garrison and administrative post. Ras Makonnen built a fort on Gaara Mul'ata, and Gurawa became the seat of the \"Awuraajjaa Gaara Mul'ata\" administration for many years."], ["1930s", "Lij Iyasu held at Gurawa", "After Lij Iyasu was removed from power in 1916, he was held for years in the prison built at Gurawa on the order of Emperor Haile Selassie."], ["1936–1941", "Italian occupation", "Gaara Mul'ata became a base for resistance fighters (arbegnoch) while the town grew."], ["1974–1991", "The Dergue era", "Feudal land holding ended and land went to those who farmed it. Peasant associations and woredas replaced the old structure."], ["1975 and 1978", "Electricity and piped water", "Gurawa Town received electricity in 1975 and piped drinking water in 1978."], ["After 1991", "The federal era", "Gurawa became a self-governing woreda of East Hararghe Zone in Oromia. Gola Oda and Meyu Muluke were separated as new woredas. The town master plan, schools and health stations expanded."], ["1994 (1987 E.C.)", "Woreda organized as Gurawa", "Before 1994 it was known as Girawa Meyu Muluke."], ["2023–2026", "Watershed and environment work", "Large-scale watershed development and environmental protection work was carried out, and Gaara Mul'ata General Hospital serves the community."], ["2025–2026", "Recent development", "Farm development on more than 35,000 hectares, housing plots for workers, watershed work (Mayraa Guddinaa, Laaftoo Harawaa, Leencaa) and market dialogues."]]];
+const URB=['Magalaa Gurawaa','Magaalaa Dooguu'];
+const CLIM={"Baddaa": ["Baddaa", "ደጋ", "Highland"], "Badda-Daree": ["Badda-Daree", "ወይና ደጋ", "Midland"], "Gammoojjii": ["Gammoojjii", "ቆላ", "Lowland"]};
+const KB=[["Hulaa Jannataa", "Baddaa", 1038, 6398], ["Raasaa Jannataa", "Baddaa", 1506, 9277], ["Leenca", "Baddaa", 1842, 11348], ["Birbirsa", "Baddaa", 2347, 14459], ["Burqaa Jannataa", "Badda-Daree", 1055, 6501], ["Ejersa Toobataa", "Baddaa", 1055, 6332], ["Magalaa Gurawaa", "Baddaa", 3471, 21387], ["Magalaa Oromituu", "Baddaa", 1083, 6670], ["Mayraa Guddinaa", "Baddaa", 2215, 13645], ["Dirree Gammachuu", "Baddaa", 2132, 13135], ["Laaftoo Harawa", "Badda-Daree", 1732, 10669], ["Laaftoo Soomaloo", "Badda-Daree", 957, 5894], ["Mojo Laga Odaa", "Gammoojjii", 901, 5550], ["Mataa Mojoo", "Gammoojjii", 1016, 6257], ["Mojo Sadee", "Gammoojjii", 2087, 12861], ["Laaftoo Ele Xaaxeysaa", "Badda-Daree", 1038, 6398], ["Culul Jiru Ballinaa", "Gammoojjii", 2418, 14897], ["Wajjiin Jireenya", "Gammoojjii", 1254, 7724], ["Haqabaas", "Gammoojjii", 1454, 8959], ["Kaarra Hordaa", "Gammoojjii", 1369, 8433], ["Mojo-Baaladi", "Gammoojjii", 1051, 6476], ["Mojo-Tasmoo", "Gammoojjii", 741, 4562], ["Gooroo Jaalalaa", "Badda-Daree", 830, 5115], ["Jiruu Gammachuu", "Badda-Daree", 1308, 8061], ["Kurfaa Biyyoo", "Gammoojjii", 845, 5207], ["Gafra Qancara", "Gammoojjii", 606, 3732], ["Gafra Burqaa", "Gammoojjii", 756, 4657], ["Biiftuu", "Gammoojjii", 883, 5439], ["Burqaa Guddinaa", "Baddaa", 1135, 6995], ["Odaa Jannataa", "Badda-Daree", 1447, 8916], ["Badu Mayraa Lalisaa", "Badda-Daree", 1198, 7383], ["Qufa", "Badda-Daree", 1206, 7432], ["Magaalaa Dhiiraa", "Baddaa", 1599, 9851], ["Raasaa Nagayaa", "Gammoojjii", 1092, 6726], ["Cirracha 03", "Badda-Daree", 1320, 8135], ["Dursituu", "Badda-Daree", 1645, 10137], ["Tokkummaa Jaalalaa", "Gammoojjii", 1139, 7015], ["Dorrobaa 03", "Gammoojjii", 1067, 6574], ["Caffee Jannataa", "Gammoojjii", 1268, 7809], ["Madda Jaalalaa", "Badda-Daree", 1480, 9120], ["Magaalaa Dooguu", "Badda-Daree", 1012, 6237], ["Milkaawaa", "Gammoojjii", 2277, 14027], ["Tokkummaa Hiree", "Gammoojjii", 1249, 7696], ["Arablijaa", "Gammoojjii", 1251, 7709], ["Tuuta Jannataa", "Gammoojjii", 1041, 6414], ["Ifa Baatee", "Gammoojjii", 849, 5233], ["Magartuu", "Gammoojjii", 1163, 7168], ["Mudana Jiruu Ballinaa", "Gammoojjii", 1147, 7069], ["Kufakaas", "Gammoojjii", 1670, 10286]];
+const NR={"min": [[["Dhagaa Booqaa (Limestone)", "Simintoo, nooraa, ijaarsa manaa fi daandii", "Guraawaa fi Harargee Bahaa keessatti bal'inaan"], ["Dhagaa Cirrachaa (Sandstone)", "Gamoo, daandii fi dallaa", "Baddaa fi badda-daree"], ["Cirraa fi dhagaa daakamaa (Basalt)", "Konkiriitii fi daandii", "Laggeen keessaa fi gaarreen irraa"], ["Biyyee suphee (Clay)", "Xuubii, distii, meeshaalee aadaa", "Lafa diriiraa fi sulula"], ["Albuudota faayaa (Agate, Jasper, Garnet)", "Faayaa fi galii al-ergii", "Dhagaa jijjiiramaa Harargee Bahaa"], ["Giraanaayitii fi Maayikaa", "Ijaarsa qulqullina olaanaa, elektirooniksii", "Dhagaa ganamaa (Precambrian)"]], [["የኖራ ድንጋይ (Limestone)", "ሲሚንቶ፣ ኖራ፣ የቤትና የመንገድ ግንባታ", "በጉራዋና በምሥራቅ ሐረርጌ በብዛት"], ["የአሸዋ ድንጋይ (Sandstone)", "ሕንፃ፣ መንገድና አጥር", "ደጋና ወይና ደጋ"], ["አሸዋና የተፈጨ ድንጋይ (Basalt)", "ኮንክሪትና መንገድ", "ከወንዞችና ከተራሮች"], ["ሸክላ አፈር (Clay)", "ጡብ፣ ሰቀላ ጣራ፣ ባህላዊ ዕቃዎች", "ሜዳማና ሸለቆ አካባቢ"], ["ጌጣጌጥ ማዕድናት (Agate፣ Jasper፣ Garnet)", "ጌጣጌጥና የውጭ ንግድ ገቢ", "በምሥራቅ ሐረርጌ ሜታሞርፊክ ድንጋይ"], ["ግራናይትና ሚካ", "ከፍተኛ ጥራት ያለው ግንባታ፣ ኤሌክትሮኒክስ", "ጥንታዊ (Precambrian) መሠረት ድንጋይ"]], [["Limestone", "Cement, lime, building and road work", "Widespread in Gurawa and East Hararghe"], ["Sandstone", "Buildings, roads and walls", "Highland and midland"], ["Sand and crushed rock (basalt)", "Concrete and roads", "River beds and mountains"], ["Clay", "Bricks, roof tiles, traditional crafts", "Plains and valleys"], ["Gem minerals (agate, jasper, garnet)", "Jewelry and export income", "Metamorphic rock of East Hararghe"], ["Granite and mica", "High-quality construction, electronics", "Precambrian basement rock"]]], "wf": [[["Bishaan", "Laga Gobeellee Gaara Mul'ataa irraa madduun kibba-baha aanichaa keessa yaa'a; qonna jallisii fi bineensotaaf madda lubbuudha. Laga Mojoo gara kibbaatti yaa'ee Waabee Shabaleetti makama. Burqaawwan uumamaa, boolla gadi-fagoo fi haroowwan magaalaa fi gandootaaf bishaan dhugaatii fi jallisii kennu."], ["Bosona", "Bosonni Gaara Mul'ataa eegamaa dha; burqaawwan hedduu qaba, Birbirsa, Gaattiraa fi Heexoo fi biqiltoota baddaa hedduun marfame. Sulula Gobeellee keessa bosona miciree (Acacia-Commiphora) jira. Misooma sululaa fi biqiltuu dhaabuun lafti manca'e deebi'ee misoomaa jira."], ["Bineensota", "Sulula Gobeellee keessa arbi, leencii, waraabessaa fi gadamsi jiru; Gaara Mul'ataa irratti bosonuu (Menelik's bushbuck) fi simbirroota baay'ee argamu."], ["Biyyee", "Biyyeen hanga %45 haphii fi dhagaa qabu, %28 gadi-fagoo fi bishaan sirriitti dabarsu, %27 suphee gurraacha dha. Sululoota laga keessaa biyyee uumaan cirrachaa qaban dha, kuduraa jallisiidhaan oomishuuf mijataa."]], [["ውሃ", "የጎቤሌ ወንዝ ከጋራ ሙልዓታ ተነስቶ በደቡብ ምሥራቅ ሸለቆ ይፈሳል፤ ለመስኖና ለዱር እንስሳት ሕይወት ነው። የሞጆ ወንዝ ወደ ደቡብ ፈሶ ከዋቤ ሸበሌ ጋር ይገናኛል። የተፈጥሮ ምንጮች፣ ጥልቅና ጥልቀት የሌላቸው ጉድጓዶችና ኩሬዎች ለከተማና ለመንደሮች የመጠጥና የመስኖ ውሃ ይሰጣሉ።"], ["ደን", "የጋራ ሙልዓታ ደን የተጠበቀ ሲሆን ብዙ ምንጮች አሉት፤ ብርብርሳ፣ ጋቲራ፣ ሄኮ እና ሌሎች የደጋ ዛፎች ይገኙበታል። በጎቤሌ ሸለቆ የግራር–ኮሚፎራ ደን ይገኛል። የተፋሰስ ልማትና ችግኝ ተከላ የተጎዳ መሬትን እያለመለሙ ነው።"], ["የዱር እንስሳት", "በጎቤሌ ሸለቆ ዝሆን፣ አንበሳ፣ ጅብና ትልቅ ኩዱ ይገኛሉ፤ በጋራ ሙልዓታ ደግሞ የምኒልክ ድኩላና ብዙ የወፍ ዝርያዎች አሉ።"], ["አፈር", "አፈሩ እስከ 45% ድረስ ጥልቀት የሌለውና ድንጋያማ፣ 28% ጥልቅና ውሃ በደንብ የሚያሳልፍ፣ 27% ጥቁር ሸክላ ነው። የወንዝ ሸለቆዎች ለም ደለል አፈር ስላላቸው አትክልት በመስኖ ለማምረት ተስማሚ ናቸው።"]], [["Water", "The Gobeelle river rises on Gaara Mul'ata and flows through the southeastern valley, feeding irrigation and wildlife. The Mojo river flows south to the Wabe Shebelle. Springs, boreholes, shallow wells and ponds supply drinking and irrigation water to the town and villages."], ["Forests", "Gaara Mul'ata forest is protected and holds many springs, with Birbirsa, Gattira, Heexoo and other highland trees. The Gobeelle valley has acacia–commiphora woodland. Watershed development and tree planting are restoring degraded land."], ["Wildlife", "The Gobeelle valley has elephants, lions, hyenas and greater kudu; Gaara Mul'ata has Menelik's bushbuck and many bird species."], ["Soils", "About 45% of the soil is shallow and stony, 28% deep and well drained, and 27% black clay. River valleys have fertile alluvial soil that suits irrigated vegetables."]]]};
+const ECC=[[["Jimaa (chat)", "Oomisha galii argamsiisu isa duraa; sanyiin Deemaa gabaa biyya keessaa fi alaa irratti barbaadama."], ["Buna", "Naannoo baddadareetti heektaara 5,000 ol irratti oomishama; madda galii lammaffaa."], ["Midhaan fi kuduraalee", "Bisingaa, boqqolloo, garbuu, qamadii, mosee fi shunkurtii."], ["Qorannoo qonnaa", "Buufatni Qorannoo Qonnaa Yuunivarsiitii Haramayaa (Guraawaa) sanyii filatamaa baasuu fi biyyoo asiidawaa fooyyessuu irratti hojjeta."], ["Daldala fi waldaalee", "Dhaabbilee daakuu midhaanii 14 (hojjettoota 45), daldaltoota galmaa'an 95, Waldaa Qotee Bulaa 46 (miseensota 43,373) fi Waldaa Tajaajilaa 4 (miseensota 4,965)."], ["Daandii", "Daandii bonaa km 75 fi daandii yeroo hundaa km 12. Daandiin cirrachaa fi asfaaltii Guraawaa Harar, Gola Odaa fi Mayyuu Mulluqqee waliin walqunnamsiisa."], ["Fayyaa fi barnoota", "Hospitaala Sadarkaa Jalqabaa Guraawaa, Hospitaala Waliigalaa Gaara Mul'ataa, buufataalee fayyaa fi manneen barnootaa sadarkaa 1ffaa, 2ffaa fi qophaa'inaa."]], [["ጫት", "ዋና የገቢ ምንጭ ሰብል ነው፤ የዴማ ዝርያ በአገር ውስጥና በውጭ ገበያ ተፈላጊ ነው።"], ["ቡና", "በወይና ደጋ ከ5,000 ሄክታር በላይ ይመረታል፤ ሁለተኛው የገቢ ምንጭ ነው።"], ["እህልና አትክልት", "ማሽላ፣ በቆሎ፣ ገብስ፣ ስንዴ፣ ሽንኩርትና ድንች።"], ["የግብርና ምርምር", "የሐረማያ ዩኒቨርሲቲ የግብርና ምርምር ጣቢያ (ጉራዋ) የተሻሻለ ዘር በማውጣትና የአሲዳማ አፈርን በማሻሻል ላይ ይሠራል።"], ["ንግድና ማኅበራት", "14 የእህል ወፍጮዎች (45 ሠራተኞች)፣ 95 የተመዘገቡ ነጋዴዎች፣ 46 የገበሬ ማኅበራት (43,373 አባላት) እና 4 የአገልግሎት ማኅበራት (4,965 አባላት)።"], ["መንገድ", "75 ኪ.ሜ የበጋ መንገድና 12 ኪ.ሜ የአስፋልት/ሁሉን ወቅት መንገድ። የጠጠርና አስፋልት መንገዶች ጉራዋን ከሐረር፣ ከጎላ ኦዳና ከመዩ ሙሉቄ ጋር ያገናኛሉ።"], ["ጤናና ትምህርት", "የጉራዋ ቀዳማዊ ሆስፒታል፣ የጋራ ሙልዓታ አጠቃላይ ሆስፒታል፣ የጤና ጣቢያዎች እና የመጀመሪያ፣ ሁለተኛና መሰናዶ ትምህርት ቤቶች።"]], [["Chat", "The main cash crop. The Deemaa variety is in demand in local and export markets."], ["Coffee", "Grown on more than 5,000 hectares in the midland; the second source of income."], ["Food crops and vegetables", "Sorghum, maize, barley, wheat, onion and potato."], ["Agricultural research", "Haramaya University's research station at Gurawa breeds improved seed and works on acidic soils."], ["Trade and cooperatives", "14 grain mills (45 workers), 95 registered traders, 46 farmers' cooperatives (43,373 members) and 4 service cooperatives (4,965 members)."], ["Roads", "75 km of dry-weather and 12 km of all-weather road. Gravel and asphalt roads link Gurawa to Harar, Gola Oda and Meyu Muluke."], ["Health and schools", "Gurawa Primary Hospital, Gaara Mul'ata General Hospital, health stations, and primary, secondary and preparatory schools."]]];
+const MORE=[[["Mana Hidhaa Lij Iyyaasuu: bal'ina", "Fiixee tabbaa kan qilee gadi-fagoo marfame irratti, lafa kaaree-meetira 5,000 irratti argama; Harar irraa km 75–76. Mooraawwan gurguddoo sadii, dallaa dhagaa ol-dhedheeroo, kutaa waardiyyootaa, bakka keessummootaa fi kutaa Lij Iyyaasuun keessa jiraatan qaba. Dhagaa bocamaan hawaasa naannoo guureen ijaarame."], ["Gaara Mul'ataa (3,400–3,405 m)", "Gaara ol-aanaa Godina Harargee Bahaati. Gaanfa isaa irraa magaalawwan fi haroowwan naannoo (Haramaayaa, Adeelee) bal'inaan mul'atu. Bara durii irraa bakka tarsiimoo ture."], ["Mooraa Fugug fi Dhaddacha Bakar Waaree", "Bakka walgahii Gadaa fi eebbaa; jaarsoliin biyyaa fi Abbootiin Gadaa araara buusuu fi eebba waliinii gochuuf walga'aa turan. Bakar Waaree hogganaa fi goota Oromoo Harargee jaarraa 19ffaati."], ["Masjiida Makkoo", "Araddaa Mudana Jiruu Bal'inaa keessatti; masjiida umrii dheeraa fi seenaa amantii naannichaa agarsiisu."], ["Holqoota", "Holqa Barzaalaa (Araddaa Magaartuu), Holqa Bishaan Hadhaawaa (Araddaa Milkaawaa, ganda Dagaagaa) fi Holqa Diree Haroo (daangaa Gurawaa fi Kurfaa Callee)."], ["Sulula Gobeellee", "Gammoojjii bal'aa kibba-bahaa aanichaa; bosona miciree, marga bal'aa fi bineensota gurguddaa qaba."], ["Gaarreen fi tulluuwwan", "Gaara Jabeen, Gaara Baduu (magariisummaan deebi'aa jiru), Tulluu Geeylee (3,230 m) fi tulluuwwan naannoo Araddaa Leencaa (bosona magariisaa fi qilleensa qulqulluu)."]], [["የልጅ ኢያሱ እስር ቤት፦ ዝርዝር", "በጥልቅ ሸለቆ በተከበበ የአለት አናት ላይ በ5,000 ካሬ ሜትር አካባቢ ይገኛል፤ ከሐረር 75–76 ኪ.ሜ። ሦስት ትላልቅ ግቢዎች፣ ከፍ ያሉ የድንጋይ አጥሮች፣ የጠባቂዎች፣ የእንግዶችና ልጅ ኢያሱ ይኖሩበት የነበረ ክፍል አሉት። በአካባቢው ሕዝብ በተሸከመ የተጠረበ ድንጋይ ተሠርቷል።"], ["ጋራ ሙልዓታ (3,400–3,405 ሜ)", "የምሥራቅ ሐረርጌ ከፍተኛው ተራራ ነው። ከጫፉ ላይ የአካባቢ ከተሞችና ሐይቆች (ሐረማያ፣ አደሌ) ይታያሉ። ከጥንት ጀምሮ የጦር ስልት ቦታ ነበር።"], ["ፉጉግ ሜዳና የባካር ዋሪ መቀመጫ", "የገዳና የምርቃት መሰብሰቢያ ቦታ፤ የአገር ሽማግሌዎችና አባ ገዳዎች ለማስታረቅና በጋራ ለመመረቅ ይሰበሰቡ ነበር። ባካር ዋሪ የ19ኛው ክፍለ ዘመን የምሥራቅ ሐረርጌ ኦሮሞ መሪና ጀግና ነበሩ።"], ["መስጊድ መኮ", "በሙዳና ጂሩ ባሊና አካባቢ የሚገኝ ጥንታዊ መስጊድ፤ የአካባቢውን የኃይማኖት ታሪክ ያሳያል።"], ["ዋሻዎች", "የባርዛላ ዋሻ (መጋርቱ አካባቢ)፣ የቢሻን ሃዳዋ ዋሻ (ሚልካዋ፣ ዳጋጋ ቀበሌ) እና የዲሬ ሃሮ ዋሻ (በጉራዋና ኩርፋ ጨለሌ ድንበር)።"], ["የጎቤሌ ሸለቆ", "በወረዳው ደቡብ ምሥራቅ ያለ ሰፊ ቆላ፤ የግራር ደን፣ ሰፊ የሳር መሬትና ትላልቅ የዱር እንስሳት አሉት።"], ["ተራሮችና ኮረብታዎች", "ጋራ ጃቤን፣ ጋራ ባዱ (አረንጓዴነት እየተመለሰላቸው ነው)፣ ገይሌ ኮረብታ (3,230 ሜ) እና በሌንካ አካባቢ ያሉ ኮረብታዎች (አረንጓዴ ደንና ንጹሕ አየር)።"]], [["Lij Iyasu Prison: details", "It stands on a hilltop ringed by deep valleys, on about 5,000 square meters, 75–76 km from Harar. It has three large courtyards, high stone walls, guard rooms, guest rooms and the rooms where Lij Iyasu lived. Local people carried the carved stone to build it."], ["Gaara Mul'ata (3,400–3,405 m)", "The highest mountain in East Hararghe. From the top you can see the towns and lakes around (Haramaya, Adele). It has been a strategic spot since early times."], ["Fugug ground and the seat of Bakar Waare", "A meeting place for Gadaa assemblies and blessings, where elders and Abba Gadaas met to settle disputes and bless together. Bakar Waare was a 19th-century Oromo leader and hero of East Hararghe."], ["Masjid Makkoo", "An old mosque in the Mudana Jiruu Ballinaa area that reflects the religious history of the area."], ["Caves", "Barzala Cave (Magartuu area), Bishaan Hadhaawaa Cave (Milkaawaa, Dagaagaa kebele) and Diree Haroo Cave (on the Gurawa and Kurfa Chele border)."], ["Gobeelle Valley", "A wide lowland in the southeast of the woreda with woodland, open grassland and large wildlife."], ["Mountains and hills", "Gaara Jabeen and Gaara Baduu (being regreened), Gayle hill (3,230 m) and the hills around Leenca (green forest and clean air)."]]];
+function chartTable(){
+  const rows=CH[LANGS[li()]].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="pill">${esc(r[3])}</span></td></tr>`).join('');
+  return `<div class="tablewrap"><table><thead><tr>${S.th[li()].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function faqHtml(){return `<div class="faq">${S.faq[li()].map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>`}
+
+function pageTitle(a,b){return `<div class="wrap page-title"><span class="eyebrow gold">${esc(t('m_'+CUR))}</span><h1>${esc(t(a))}</h1><p>${esc(t(b))}</p></div>`}
+
+const VIEWS={
+home:()=>{
+  const SL=[['m_home','h_title','h_body','h_cta1','#services','h_cta2','#services'],['m_visit','tz_t','tz_b','tz_go','#visit'],['m_dev','dw_title','dw_sub','dw_all','#dev'],['m_services','q2t','q2','h_cta2','#services'],['m_projects','pr_title','pr_sub','pj_all','#projects']];
+  const slides=SL.map((x,k)=>`<div class="slide">${slot('hero-'+(k+1))}<div class="shade"></div><div class="wrap"><div class="stext"><span class="eyebrow gold">${esc(t(x[0]))}</span><h1>${esc(t(x[1]))}</h1><p>${esc(t(x[2]))}</p><div class="ctas"><a class="btn pri" href="${x[4]}">${esc(t(x[3]))}</a>${x[5]?`<a class="btn sec" href="${x[6]}">${esc(t(x[5]))}</a>`:''}</div></div></div></div>`).join('');
+  return `<section class="slider" aria-roledescription="carousel">${slides}<button class="nav prev" aria-label="Previous">&#8249;</button><button class="nav next" aria-label="Next">&#8250;</button><div class="dots">${SL.map((_,k)=>`<button class="dot" aria-label="${k+1}"></button>`).join('')}</div></section>
+<section class="highlight"><div class="wrap"><div><b>${esc(t('post_news'))}</b><p>${esc(t('n_feat_t'))}</p></div><a class="btn" href="#visit">${esc(t('tz_go'))}</a></div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(t('g_title'))}</h2>
+  <div class="glance">
+    <div><b>407,975</b><span>${esc(t('g1'))}</span></div><div><b>47</b><span>${esc(t('g2'))}</span></div>
+    <div><b>2</b><span>${esc(t('g3'))}</span></div><div><b>12</b><span>${esc(t('g4'))}</span></div>
+  </div>
+  <p class="ph" style="margin:10px 0 0;font-size:14px">${esc(t('g_note'))}</p>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>${esc(t('quick'))}</h2>
+  <div class="grid3">
+    <div class="card"><h3>${esc(t('q1t'))}</h3><p>${esc(t('q1'))}</p></div>
+    <div class="card"><h3>${esc(t('q2t'))}</h3><p>${esc(t('q2'))}</p></div>
+    <div class="card"><h3>${esc(t('q3t'))}</h3><p>${esc(t('q3'))}</p></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="head-row"><h2>${esc(t('dw_feat'))}</h2><a class="btn sec" href="#dev">${esc(t('dw_all'))}</a></div>
+  <div class="grid3">${PJ.filter(x=>x.kind==='w').slice(0,3).map(pcard).join('')}</div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <div class="head-row"><h2>${esc(t('pj_feat'))}</h2><a class="btn sec" href="#projects">${esc(t('pj_all'))}</a></div>
+  <div class="grid3">${PJ.filter(x=>x.kind==='p').slice(0,3).map(pcard).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap"><div class="head-row"><h2>${esc(t('feed_t'))}</h2><a class="btn sec" href="#news">${esc(t('feed_all'))}</a></div>${feedHtml(POSTS.slice(0,3))}</div></section>
+<section class="band alt"><div class="wrap grid2">
+  <div class="card">${slot('visit-card')}<h3 style="margin-top:14px">${esc(t('tz_t'))}</h3><p>${esc(t('tz_b'))}</p><p style="margin-top:14px"><a class="btn fill" href="#visit">${esc(t('tz_go'))}</a></p></div>
+  <div class="card" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">${slot('admin-portrait','portrait')}<div style="flex:1;min-width:220px"><h3>${esc(t('msg_t'))}</h3><div class="quote">${esc(t('msg'))}<cite>${esc(t('msg_by'))}</cite></div></div></div>
+</div></section>`},
+
+about:()=>`${pageTitle('a_title','a_body')}
+<section class="band"><div class="wrap grid2">
+  <div class="card"><h3>${esc(t('vis_t'))}</h3><p>${esc(t('vis'))}</p></div>
+  <div class="card"><h3>${esc(t('mis_t'))}</h3><p>${esc(t('mis'))}</p></div>
+  <div class="card"><h3>${esc(t('bnd_t'))}</h3><p>${esc(t('bnd'))}</p></div>
+</div></section>
+<section class="band alt"><div class="wrap grid2">
+  <div><h2>${esc(t('hist_t'))}</h2>
+    <div class="card" style="margin-bottom:14px"><span class="eyebrow">${esc(t('hist_year_l'))}</span><b class="big">${esc(t('hist_year'))}</b></div>
+    <p><b>${esc(t('hist_h'))}</b></p><p>${esc(t('hist'))}</p></div>
+  <div><h2>${esc(t('adm_t'))}</h2><p class="lead">${esc(t('adm_sub'))}</p>
+    <div class="tablewrap"><table style="min-width:340px"><thead><tr><th>#</th><th>${esc(S.adm_h[li()][0])}</th><th>${esc(S.adm_h[li()][1])}</th></tr></thead><tbody>
+    ${S.adm[0].map((a,i)=>`<tr><td class="num"><span>${String(i+1).padStart(2,'0')}</span></td><td>${esc(a[0])}${i===S.adm[0].length-1?` <span class="now">${esc(t('adm_now'))}</span>`:''}</td><td><span class="yr">${esc(a[1])}</span></td></tr>`).join('')}
+    </tbody></table></div></div>
+</div></section>
+<section class="band"><div class="wrap"><h2>${esc(t('val_t'))}</h2><p class="lead">${esc(t('val_sub'))}</p>
+  <div class="grid3">${S.val[li()].map(v=>`<div class="card"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></div>`).join('')}</div>
+</div></section>
+<section class="band alt"><div class="wrap grid2">
+  <div><h2>${esc(t('msg_t'))}</h2><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">${slot('admin-portrait','portrait')}<div class="quote" style="flex:1;min-width:220px">${esc(t('msg'))}<cite>${esc(t('msg_by'))}</cite></div></div></div>
+  <div><h2>${esc(t('str_t'))}</h2><ul class="plain">${S.str[li()].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+</div></section>`,
+
+work:()=>{
+  const n=x=>x.toLocaleString('en-US');
+  const crRows=S.cr[li()];
+  const total=crRows.reduce((a,r)=>a+r[1],0);
+  return `${pageTitle('w_title','w_sub')}
+<section class="band"><div class="wrap"><h2>${esc(t('du_t'))}</h2><p class="lead">${esc(t('du_law'))}</p>
+  <ol class="duties">${S.du[li()].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></section>
+<section class="band alt"><div class="wrap"><h2>${esc(t('ob_t'))}</h2>
+  <div class="quote" style="margin-bottom:22px">${esc(t('ob_main'))}</div>
+  <ul class="plain objs">${S.ob[li()].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></section>
+<section class="band"><div class="wrap"><h2>${esc(t('pr_t'))}</h2>
+  <ul class="values big">${S.pr[li()].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h2 style="margin-top:34px">${esc(t('tx_t'))}</h2>
+  <div class="grid2">${S.tx[li()].map((x,i)=>`<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${esc(t('tg_t'))}</h2><p class="lead">${esc(t('tg_sub'))}</p>
+  <div class="grid3">${S.tg[li()].map(x=>`<div class="card stat"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>${esc(t('cr_t'))}</h2>
+  <div class="tablewrap"><table style="min-width:360px"><thead><tr><th>${esc(S.cr_h[li()][0])}</th><th style="text-align:right">${esc(S.cr_h[li()][1])}</th></tr></thead><tbody>
+  ${crRows.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${n(r[1])}</td></tr>`).join('')}
+  <tr><td>${esc(t('cr_total'))}</td><td style="text-align:right;font-variant-numeric:tabular-nums"><b>${n(total)}</b></td></tr></tbody></table></div></div></section>
+<section class="band alt"><div class="wrap"><h2>${esc(t('mn_t'))}</h2><p class="lead">${esc(t('mn_sub'))}</p>
+  <div class="flow">${S.mn[li()].map((col,i)=>`<div class="fcol" style="--c:var(--c${i+1})"><h3>${i+1}. ${esc(S.mn_cols[li()][i])}</h3><ul>${col.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+  <p class="ph" style="font-size:14px;margin:12px 0 0">${esc(t('mn_src'))}</p></div></section>`},
+
+services:()=>`${pageTitle('s_title','s_sub')}
+<section class="band"><div class="wrap"><h2>${esc(t('ch_t'))}</h2>${chartTable()}</div></section>
+<section class="band alt" id="forms"><div class="wrap"><h2>${esc(t('fm_title'))}</h2>
+  <div class="notice">${esc(t('fm_note'))}</div>
+  <div class="grid2">
+    <div class="card" id="complaint"><h3>${esc(t('f1_t'))}</h3>
+      <form data-form="f1">
+        <label for="c-name">${esc(t('fl_name'))}<input id="c-name" required></label>
+        <label for="c-kebele">${esc(t('fl_kebele'))}<input id="c-kebele"></label>
+        <label for="c-phone">${esc(t('fl_phone'))}<input id="c-phone" type="tel" inputmode="tel"></label>
+        <label for="c-against">${esc(t('fl_against'))}<input id="c-against"></label>
+        <label for="c-text">${esc(t('fl_text'))}<textarea id="c-text" required></textarea></label>
+        <label for="c-file">${esc(t('fl_file'))}<input id="c-file" type="file"></label>
+        <button class="btn fill" type="submit">${esc(t('send'))}</button><p class="ph" role="status" data-status></p>
+      </form></div>
+    <div class="card"><h3>${esc(t('f2_t'))}</h3>
+      <form data-form="f2">
+        <label for="f-name">${esc(t('fl_name_opt'))} <em>(${esc(t('opt'))})</em><input id="f-name"></label>
+        <label for="f-contact">${esc(t('fl_contact'))}<input id="f-contact"></label>
+        <label for="f-text">${esc(t('fl_msg'))}<textarea id="f-text" required></textarea></label>
+        <button class="btn fill" type="submit">${esc(t('send'))}</button><p class="ph" role="status" data-status></p>
+      </form></div>
+  </div></div></section>
+<section class="band"><div class="wrap"><h2>${esc(t('faq_t'))}</h2>${faqHtml()}</div></section>`,
+
+history:()=>`${pageTitle('hs_title','hs_sub')}
+<section class="band"><div class="wrap"><div class="card feature"><h3>${esc(t('name_t'))}</h3><p>${esc(t('name_b'))}</p></div></div></section>
+<section class="band alt"><div class="wrap"><ol class="timeline">${HS[li()].map(e=>`<li><span class="when">${esc(e[0])}</span><div class="card"><h3>${esc(e[1])}</h3><p>${esc(e[2])}</p></div></li>`).join('')}</ol>
+<p class="ph" style="font-size:14px;margin-top:16px">${esc(t('hs_note'))}</p></div></section>`,
+
+profile:()=>{
+  const F=[['f_area','1,442.19 km²','f_area_n'],['f_dist','75–76 km','f_dist_n'],['f_elev','500–3,230 m','f_elev_n'],['f_clim',t('f_clim_v'),null],['f_pop','407,975','f_pop_n'],['f_keb','49','f_keb_n']];
+  const tot=KB.reduce((a,r)=>[a[0]+r[2],a[1]+r[3]],[0,0]);
+  const n=x=>x.toLocaleString('en-US');
+  const lu=[54.3,4.4,1.2,21.8,18.3];
+  return `${pageTitle('pf_title','pf_sub')}
+<section class="band"><div class="wrap"><div class="grid3">${F.map(f=>`<div class="card stat"><span class="eyebrow">${esc(t(f[0]))}</span><b>${esc(f[1])}</b>${f[2]?`<span>${esc(t(f[2]))}</span>`:''}</div>`).join('')}</div></div></section>
+<section class="band alt"><div class="wrap grid2">
+  <div><h2>${esc(t('pe_t'))}</h2><p>${esc(t('pe_b'))}</p></div>
+  <div><h2>${esc(t('ec_t'))}</h2><p>${esc(t('ec_b'))}</p>
+    <div class="card" style="margin-top:14px"><h3>${esc(t('lu_t'))}</h3>${S.lu[li()].map((l,i)=>`<div class="lbar"><span>${esc(l)}</span><div class="track"><i style="width:${lu[i]}%"></i></div><b>${lu[i]}%</b></div>`).join('')}</div></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="grid3">${ECC[li()].map(x=>`<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${esc(t('nr_t'))}</h2>
+  <h3 style="color:var(--ink)">${esc(t('min_t'))}</h3>
+  <div class="tablewrap" style="margin-bottom:26px"><table><thead><tr>${S.min_h[li()].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${NR.min[li()].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="color:var(--ink)">${esc(t('wf_t'))}</h3>
+  <div class="grid2">${NR.wf[li()].map(x=>`<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap"><h2>${esc(t('kb_t'))}</h2><p class="lead">${esc(t('kb_note'))}</p>
+  <p><input id="kf" type="search" placeholder="${esc(t('kb_search'))}" style="max-width:320px;background:#fff;color:#12261f;border-color:#b7cdc4"></p>
+  <div class="tablewrap"><table id="kt" style="min-width:560px"><thead><tr>${S.kb_h[li()].map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+  ${KB.map((r,i)=>`<tr data-n="${esc(r[0].toLowerCase())}"><td class="num"><span>${i+1}</span></td><td>${esc(r[0])}${URB.includes(r[0])?` <span class="pill">${esc(t('kb_urb'))}</span>`:''}</td><td>${esc(CLIM[r[1]][li()])}</td><td style="font-variant-numeric:tabular-nums">${n(r[2])}</td><td style="font-variant-numeric:tabular-nums">${n(r[3])}</td></tr>`).join('')}
+  </tbody><tfoot><tr><td></td><td><b>${esc(t('cr_total'))}</b></td><td></td><td><b>${n(tot[0])}</b></td><td><b>${n(tot[1])}</b></td></tr></tfoot></table></div>
+</div></section>`},
+
+dev:()=>listView('w','dw_title','dw_sub'),
+projects:()=>listView('p','pr_title','pr_sub'),
+
+visit:()=>`${pageTitle('v_title','v_sub')}
+<section class="band"><div class="wrap"><div class="card feature"><h2>${esc(t('v_new_t'))}</h2><p>${esc(t('v_new'))}</p></div></div></section>
+<section class="band alt"><div class="wrap"><h2>${esc(t('v_why_t'))}</h2><p class="lead">${esc(t('v_why'))}</p>
+  <div class="grid2">${S.v_sites[li()].map((x,k)=>`<div class="card">${slot('site-'+(k+1))}<h3 style="margin-top:14px">${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>${esc(t('v_more_t'))}</h2><div class="grid3">${MORE[li()].map((x,k)=>`<div class="card">${slot('place-'+(k+1))}<h3 style="margin-top:14px">${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>${esc(t('gal_t'))}</h2><div class="gallery">${[1,2,3,4,5,6].map(k=>slot('gallery-'+k)).join('')}</div></div></section>
+<section class="band"><div class="wrap"><div class="quote"><b>${esc(t('v_call'))}</b><br>${esc(t('v_call_b'))}</div></div></section>`,
+
+news:()=>`${pageTitle('n_title','n_sub')}
+<section class="band"><div class="wrap layout"><div>
+  ${feedHtml(POSTS)}
+  <div class="empty">${esc(t('n_next'))}</div>
+  <div class="grid2">${S.n_items[li()].map(x=>`<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div>
+</div>${sidebarHtml()}</div></section>`,
+
+documents:()=>`${pageTitle('d_title','d_sub')}
+<section class="band"><div class="wrap layout"><ul class="doclist">${S.d_items[li()].map(x=>`<li><span>${esc(x)}</span><span class="pill">${esc(t('d_soon'))}</span></li>`).join('')}</ul>${sidebarHtml()}</div></section>`,
+
+contact:()=>`${pageTitle('c_title','c_sub')}
+<section class="band"><div class="wrap contact"><div class="card"><dl>
+  <dt>${esc(t('c_addr'))}</dt><dd>${esc(t('c_addr_v'))}</dd>
+  <dt>${esc(t('c_tel'))}</dt><dd>+251 ${ph(t('c_fill'))}</dd>
+  <dt>${esc(t('c_toll'))}</dt><dd>${ph(t('c_fill'))}</dd>
+  <dt>${esc(t('c_mail'))}</dt><dd>info@${ph('[maqaa-aanaa]')}.gov.et</dd>
+  <dt>${esc(t('c_hours'))}</dt><dd>${esc(t('c_hours_v'))}</dd>
+  <dt>${esc(t('c_soc'))}</dt><dd>Facebook · Telegram · YouTube</dd>
+</dl></div></div></section>`
+};
+
+const SOCIAL={facebook:'',telegram:'',youtube:''}; // paste full https:// page links here to switch each icon on
+const SOCI={facebook:'<path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4 2-4 4v2H8v3.5h2V22h4V11.5h2.7L17 8z"/>',telegram:'<path d="M21 3 3 10.5l5 2 2 6 3-4 5 4z"/>',youtube:'<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3z"/>'};
+const socialHtml=()=>[['facebook','Facebook'],['telegram','Telegram'],['youtube','YouTube']].map(([k,n])=>{const svg=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SOCI[k]}</svg>`;return SOCIAL[k]?`<a class="soc" href="${SOCIAL[k]}" target="_blank" rel="noopener">${svg}${n}</a>`:`<span class="soc off" title="${esc(t('soc_soon'))}">${svg}${n}</span>`}).join('');
+const POSTS=[
+ {k:'news',h:'#visit',t:'n_feat_t',b:'n_feat'},
+ {k:'info',h:'#history',t:'hs_title',b:'hs_sub'},
+ {k:'info',h:'#projects',t:'pr_title',b:'pr_sub'},
+ {k:'info',h:'#dev',t:'dw_title',b:'dw_sub'},
+ {k:'info',h:'#work',t:'mn_t',b:'mn_sub'}];
+const feedHtml=l=>`<div class="feed">${l.map(x=>`<a class="post" href="${x.h}"><span class="pill">${esc(t('post_'+x.k))}</span><h3>${esc(t(x.t))}</h3><p>${esc(t(x.b))}</p><span class="more">${esc(t('post_more'))} &rarr;</span></a>`).join('')}</div>`;
+const sidebarHtml=()=>`<aside class="side" aria-label="Sidebar">
+  <div class="card"><h3>${esc(t('sb_posts'))}</h3><ul>${POSTS.slice(0,4).map(x=>`<li><a href="${x.h}">${esc(t(x.t))}</a></li>`).join('')}</ul></div>
+  <div class="card"><h3>${esc(t('ft_links'))}</h3><ul><li><a href="#services">${esc(t('m_services'))}</a></li><li><a href="#documents">${esc(t('m_documents'))}</a></li><li><a href="#projects">${esc(t('m_projects'))}</a></li><li><a href="#contact">${esc(t('m_contact'))}</a></li></ul></div>
+  <div class="card"><h3>${esc(t('q3t'))}</h3><p style="font-size:14.5px;color:var(--muted)">${esc(t('q3'))}</p></div>
+  <div class="card"><h3>${esc(t('ft_social'))}</h3><div class="socs">${socialHtml()}</div></div>
+</aside>`;
+const ctaHtml=()=>`<section class="cta"><div class="wrap"><div><h2>${esc(t('cta_t'))}</h2><p>${esc(t('cta_b'))}</p></div><div class="ctas"><a class="btn pri" href="#services">${esc(t('h_cta2'))}</a><a class="btn sec" style="color:var(--fg)" href="#contact">${esc(t('cta_contact'))}</a><a class="btn sec" style="color:var(--fg)" href="#visit">${esc(t('tz_go'))}</a></div></div></section>`;
+function crumbs(h){if(h==='home')return '';const g=MENU.find(m=>m.length===2&&m[1].includes(h));
+  const parts=[`<a href="#home">${esc(t('m_home'))}</a>`];if(g)parts.push(`<a href="#${g[1][0]}">${esc(t('m_'+g[0]))}</a>`);parts.push(`<span aria-current="page">${esc(t('m_'+h))}</span>`);
+  return `<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap">${parts.join('<i>&rsaquo;</i>')}</div></nav>`}
+function footerHtml(){const q=['home','about','history','services','news','documents','contact'];
+  return `<div class="wrap fgrid"><div><div class="brandline"><b style="color:var(--gold);font-size:1.2rem">Gurawaa</b></div><b style="font-size:15px">${esc(t('org'))}</b><p style="margin:6px 0 0">${esc(t('loc'))}</p></div>
+  <div><h4>${esc(t('ft_links'))}</h4><ul>${q.map(r=>`<li><a href="#${r}">${esc(t('m_'+r))}</a></li>`).join('')}</ul></div>
+  <div><h4>${esc(t('ft_contact'))}</h4><ul><li><a href="#contact">${esc(t('c_title'))}</a></li><li>${esc(t('c_hours'))}: ${esc(t('c_hours_v'))}</li></ul></div>
+  <div><h4>${esc(t('ft_social'))}</h4><div class="socs">${socialHtml()}</div></div></div>
+  <div class="wrap fcopy">${esc(t('copy'))}</div>`}
+function menuHtml(h){return MENU.map(m=>{
+  const a=r=>`<a href="#${r}" ${r===h?'aria-current="page"':''}>${esc(t('m_'+r))}</a>`;
+  if(m.length===1)return a(m[0]);
+  return `<div class="dd${m[1].includes(h)?' cur':''}"><button type="button" aria-expanded="false" data-dd>${esc(t('m_'+m[0]))}</button><div class="ddm">${m[1].map(a).join('')}</div></div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-dd]'):null;
+  document.querySelectorAll('.dd').forEach(d=>{const was=d.classList.contains('open');const open=!!(b&&d.contains(b))&&!was;d.classList.toggle('open',open);const bt=d.querySelector('[data-dd]');if(bt)bt.setAttribute('aria-expanded',String(open))})});
+function route(){
+  let h=(location.hash||'#home').slice(1); if(!ROUTES.includes(h))h='home'; CUR=h; if(h!==LAST){PF='all';LAST=h}
+  document.getElementById('app').innerHTML=`<div data-route class="on">${crumbs(h)}${VIEWS[h]()}${h==='contact'?'':ctaHtml()}</div>`;
+  document.getElementById('footer').innerHTML=footerHtml();
+  const sealEl=document.querySelector('.seal');if(sealEl&&IMG.logo)sealEl.innerHTML=`<img src="${IMG.logo}" alt="">`;
+  initSlider();
+  const kf=document.getElementById('kf');if(kf)kf.addEventListener('input',()=>{const q=kf.value.trim().toLowerCase();document.querySelectorAll('#kt tbody tr').forEach(r=>{r.hidden=!!q&&!r.dataset.n.includes(q)})});
+  document.querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{PF=b.dataset.pf;route()}));
+  document.getElementById('menu').innerHTML=menuHtml(h);
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+  document.documentElement.lang=L==='om'?'om':L==='am'?'am':'en';
+  document.title=t('org');
+  document.querySelectorAll('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault(); f.querySelector('[data-status]').textContent=t('sent');
+  }));
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
+  L=b.dataset.lang; try{localStorage.setItem('gur-lang',L)}catch(e){} route();
+}));
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+</script>
+
+</body></html>
